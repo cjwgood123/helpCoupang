@@ -1,0 +1,37 @@
+#application.yml
+spring:
+  profiles:
+    active: local
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: utf-8
+    enable-spring-el-compiler: true
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+      file-size-threshold: 20MB
+
+  messages:
+    basename: messages/messages
+    encoding: UTF-8
+
+  config:
+    import: application-common.yml
+
+  mail:
+    host: smtp.mailplug.co.kr
+    port: 465
+    username: support@npagoda.com
+    password: pagodaIT33#
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+    default-encoding: UTF-8

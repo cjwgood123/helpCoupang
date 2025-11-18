@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pagoda.job.common.mapper.LoggingMapper">
+
+	<resultMap type="resultMap" id="clobMap">
+    	<result property="content"  column="content"  jdbcType="CLOB" javaType="java.lang.String"/>
+    	<result property="description" column="description" jdbcType="CLOB" javaType="java.lang.String"/>
+    </resultMap>
+
+    <select id="selectSeqAccess" resultType="BigInteger">
+        /*SELECT SQ_TN_APP_SMS.NEXTVAL AS access_id FROM dual*/
+        SELECT 1 AS access_id FROM dual
+    </select>
+
+<!--
+    <insert id="insertAccessLog" parameterType="com.pagoda.job.common.model.AccessLogVo">
+
+        INSERT INTO t_access_log (
+
+        ) VALUES (
+
+        )
+
+    </insert>
+-->
+
+</mapper>

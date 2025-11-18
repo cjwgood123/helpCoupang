@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}" xmlns:th="http://www.thymeleaf.org">
+<th:block layout:fragment="content">
+
+<!-- start #container -->
+	<div id="container">
+		<div class="con_head">
+			<div class="vis_bg">
+				<img src="/static/images/main_renewal/sub/vis_top_online.jpg" alt="" />
+			</div>
+			<div class="max_wid">
+				<h2>지원서 확인/ 수정<span>APPLY ONLINE</span></h2>
+				<p class="path">
+					<a href="javascript:goHome();" class="home">HOME</a><span class="arr">&gt;</span>
+					<a href="bbsList">온라인지원</a><span class="arr">&gt;</span>
+					<span>지원서 확인/ 수정</span>
+				</p>
+			</div>
+		</div>
+		<!-- start #contents -->
+		<div id="contents">
+			<div class="cont760">
+				<form name="form01" method="post" action="" >
+					<input type="hidden" name="app_id" value="" />
+				</form>
+				<!-- 텍스트타이틀 -->
+				<div class="text-box">
+					<p>작성하신 지원서가 <span class="bred">${fn:length(resultList)} 개</span> 있습니다.
+					<a href="applyLogin" class="btnWrite"><span>다른 이메일 계정으로 확인</span></a>
+					</p>
+				</div><!-- //텍스트타이틀 -->
+
+				<!-- 텍스트영역 -->
+				<div class="text-area">
+					<h2>작성 중 <span>(채용종료된 지원서는 확인만 가능합니다.)</span></h2>
+					<span class="top_rbtn"><a href="applyStep1?bbs_id=${vid}" class="btnRed"><span>신규지원서 작성하기</span></a></span>
+				</div><!-- //텍스트영역 -->
+
+				<!-- bbs List Start -->
+				<div class="bbsL mgb30">
+					<table summary="잡파고다게시판" style="table-layout:fixed;word-break:break-all">
+					<caption>잡파고다게시판</caption>
+					<colgroup>
+						<col width="*" />
+						<col width="12%"/>
+						<col width="15%"/>
+					</colgroup>
+					<thead>
+					<tr>
+						<th scope="col" align="center">공고명</th>
+						<th scope="col" align="center">최종수정일</th>
+						<th scope="col" align="center">지원서관리</th>
+					</tr>
+					</thead>
+					<tbody>
+
+					<tr>
+						<td class="subject">
+						<c:choose>
+							<c:when test="${data.bbs_id eq null or data.bbs_id == 0}">상시채용</c:when>
+							<c:when test="${data.active_yn eq 'Y' }">${data.bbs_title }</c:when>
+							<c:otherwise><span style="color:#aaaaaa">(종료)${data.bbs_title }</span></c:otherwise>
+						</c:choose>
+						</td>
+						<td>${data.write_dt }</td>
+						<td class="left">
+							<c:choose>
+								<c:when test="${data.active_yn eq 'Y' }"><a href="javascript:applyModify(${data.now_step }, ${data.app_id})"><img src="/static/images/common/btn_sadjust.gif"></a></c:when>
+								<c:otherwise><a href="applyView?app_id=${data.app_id }"><img src="/static/images/common/btn_sok.gif"></a></c:otherwise>
+							</c:choose>
+							&nbsp;<a href="javascript:doDelete(${data.app_id})"><img src="/static/images/common/btn_sdelete.gif"></a></td>
+					</tr>
+
+
+					<tr>
+						<td colspan="3" align="center">작성중인 지원서가 없습니다.</td>
+					</tr>
+
+
+					</tbody>
+					</table>
+				</div>
+				<!-- bbs List End -->
+
+				<!-- 텍스트영역 -->
+				<div class="text-area">
+					<h2>제출 완료 <span>(지원하신 채용공고가 종료 되었을 경우 수정이 불가능합니다.)</span></h2>
+				</div><!-- //텍스트영역 -->
+
+				<!-- bbs List Start -->
+				<div class="bbsL">
+					<table summary="잡파고다게시판" style="table-layout:fixed;word-break:break-all">
+					<caption>잡파고다게시판</caption>
+					<colgroup>
+						<col width="12%"/>
+						<col width="*" />
+						<col width="12%"/>
+						<col width="15%"/>
+					</colgroup>
+					<thead>
+					<tr>
+						<th scope="col" align="center">상태</th>
+						<th scope="col" align="center">공고명</th>
+						<th scope="col" align="center">최종수정일</th>
+						<th scope="col" align="center">지원서관리</th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr>
+						<c:choose>
+							<c:when test="${data.open_yn eq 'Y'}">
+							<td class="noticeG"><span>공개</span></td>
+							</c:when>
+							<c:otherwise><td class="noticeO"><span>비공개</span></td> </c:otherwise>
+						</c:choose>
+						<td class="subject">
+						<c:choose>
+							<c:when test="${data.bbs_id eq null or data.bbs_id == 0}">상시채용</c:when>
+							<c:when test="${data.active_yn eq 'Y' }">${data.bbs_title }</c:when>
+							<c:otherwise><span style="color:#aaaaaa">(종료)${data.bbs_title }</span></c:otherwise>
+						</c:choose>
+						<td>${data.write_dt }</td>
+						<td>
+							<a href="applyView?app_id=${data.app_id }"><img src="/static/images/common/btn_sok.gif"></a>
+						<c:if test="${data.active_yn ne 'Y' }">
+							&nbsp;
+							<a href="javascript:doDelete(${data.app_id})"><img src="/static/images/common/btn_sdelete.gif"></a>
+						</c:if>
+
+						</td>
+					</tr>
+
+					<tr>
+						<td colspan="4" align="center">제출완료된 지원서가 없습니다.</td>
+					</tr>
+
+					</tbody>
+					</table>
+				</div>
+				<!-- bbs List End -->
+
+			</div>
+		</div>
+		<!-- end #contents -->
+	</div>
+	<!-- end #container -->
+
+</th:block>
+</html>

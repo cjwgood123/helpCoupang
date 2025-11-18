@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="d75f8525-3aa0-46fe-91d3-b12c743e83a8" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.10.2/checksums/checksums.lock" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.10.2/checksums/md5-checksums.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.10.2/checksums/sha1-checksums.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.10.2/dependencies-accessors/gc.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.10.2/fileChanges/last-build.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.10.2/fileHashes/fileHashes.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.10.2/fileHashes/fileHashes.lock" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.10.2/gc.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.8/dependencies-accessors/gc.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.8/executionHistory/executionHistory.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.8/fileChanges/last-build.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.8/fileHashes/fileHashes.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.8/fileHashes/resourceHashesCache.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/8.8/gc.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/cache.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gradle/vcs-1/gc.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/coupang/CouHtmlApplication.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/classes/java/main/com/coupang/controller/IndexController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resolvedMainClassName" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resources/main/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resources/main/postcss.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resources/main/static/css/index.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resources/main/static/favicon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resources/main/static/placeholder.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resources/main/static/robots.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resources/main/tailwind.config.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resources/main/templates/board.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/resources/main/templates/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/build/tmp/compileJava/previous-compilation-data.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gradle.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gradle/wrapper/gradle-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gradlew" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/gradlew.bat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/postcss.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/coupang/CouHtmlApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/coupang/controller/IndexController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/postcss.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/css/index.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/favicon.ico" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/placeholder.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/static/robots.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/tailwind.config.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/board.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/templates/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tailwind.config.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/ANTI_BOT_TIPS.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/RUN.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/coupang_scraper.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/coupang_scraper_final.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/coupang_scraper_selenium.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/coupang_scraper_simple.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/requirements.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/run.bat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/run.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../coupang/run_scraper.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/controller/ApplyController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/mapper/ApplyMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplyApprovalVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplyOversResVO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplySupplyListInfo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplyTrainerCareerVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplyTrainerEduVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplyTrainerExamVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplyVideoVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplyVisaCodeVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplyVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/ApplylicenseListVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/common/ApplyArmyVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/common/ApplyLanguageTestVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/common/ApplyLectureTargetVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/common/ApplyLectureVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/common/ApplyNationVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/common/ApplySupplyVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/common/ApplyTrainerFileVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/common/ApplyTrainerlicenseVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/model/common/CommonCodeVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/apply/service/ApplyService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/common/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/common/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/login/controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/login/controller/LoginController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/main/controller/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/main/controller/MainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/main/mapper/MainMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/main/mapper/MainMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/main/model/UserVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/main/service/MainService.java" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/main/service/MainService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/mypage/controller/MypageController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/recruit/controller/RecruitController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/recruit/mapper/RecruitMapper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/recruit/model/LanguageVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/recruit/model/RecruitVo.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/java/com/pagoda/job/recruit/service/RecruitService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/resources/application-dev.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/application-local.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/resources/application-local.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/mapper/oracle/apply/ApplyMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/mapper/oracle/main/MainMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/resources/mapper/oracle/main/MainMapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/mapper/oracle/recruit/RecruitMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/fragments/applyStepFragement.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/fragments/footer-en.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/fragments/footer.html" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/resources/templates/fragments/footer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/fragments/header-en.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/fragments/header-popup.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/fragments/header.html" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/resources/templates/fragments/header.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/fragments/modal.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/fragments/popup.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/about/branch.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/about/ceoMessage.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/about/contactUs.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/about/pagoda.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/about/pagodaone.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/faq.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/housing.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/infoView1.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/infoView2.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/infoView3.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/medicalCheck.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/visaView1.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/visaView2-1.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/visaView2-2.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/visaView2-3.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/visaView2-4.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/info/visaView3.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/main/about.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/main/home.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/program/lectureAcademy.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/program/lectureB2b.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/en/program/lectureOne.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/about/branch.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/about/ceoMessage.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/about/contactUs.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/about/pagoda.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/about/pagodaone.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/info/faq.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/info/infoView1.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/info/visaView1.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/info/visaView2.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/info/visaView3.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/main/home.html" beforeDir="false" afterPath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/main/home.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/mypage/mypage.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/mypage/personInfo.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/mypage/unsubscribe.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/program/lectureB2b.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/program/lectureCn.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/program/lectureEng.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/program/lectureJp.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/program/lectureOne.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/program/lectureSc.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/recruit/detail.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/recruit/fragments/listFragment.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/recruit/list.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/sitemap/privacyPopup.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/sitemap/privacyPopup20210129.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/sitemap/privacyPopup20230202.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/sitemap/sitemap.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../src/main/resources/templates/views/ko/sitemap/termsofusePopup.html" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPENED&quot;,
+    &quot;assignee&quot;: {
+      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
+      &quot;username&quot;: &quot;cjwgood123&quot;,
+      &quot;fullname&quot;: &quot;IT개발1팀 최지우&quot;
+    }
+  }
+}</component>
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;https://scm.pagoda21.com/itdev1/jobpagoda/jobpagoda.git&quot;,
+    &quot;second&quot;: &quot;62ee02a7-4b29-4fea-b667-6e02e65d377f&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
+  <component name="ProjectId" id="35RqspkPuC7fM7z70M6M9Tvitok" />
+  <component name="ProjectViewState">
+    <option name="autoscrollFromSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.Build cou_html.executor&quot;: &quot;Run&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;Spring Boot.CouHtmlApplication.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/user/IdeaProjects/AIProject/cou_html&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="PythonConfigurationType" factoryName="Python">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <module name="" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="Python.FlaskServer">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <module name="" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="launchJavascriptDebuger" value="false" />
+      <method v="2" />
+    </configuration>
+    <configuration name="CouHtmlApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="cou-html.main" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.coupang.CouHtmlApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="Tox" factoryName="Tox">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="docs" factoryName="Docutils task">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <module name="" />
+      <option name="docutils_input_file" value="" />
+      <option name="docutils_output_file" value="" />
+      <option name="docutils_params" value="" />
+      <option name="docutils_task" value="" />
+      <option name="docutils_open_in_browser" value="false" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="docs" factoryName="Sphinx task">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <module name="" />
+      <option name="docutils_input_file" value="" />
+      <option name="docutils_output_file" value="" />
+      <option name="docutils_params" value="" />
+      <option name="docutils_task" value="" />
+      <option name="docutils_open_in_browser" value="false" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-b114ca120d71-intellij.indexing.shared.core-IU-242.20224.387" />
+        <option value="bundled-js-predefined-d6986cc7102b-410509235cf1-JavaScript-IU-242.20224.387" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="d75f8525-3aa0-46fe-91d3-b12c743e83a8" name="Changes" comment="" />
+      <created>1763083440660</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1763083440660</updated>
+      <workItem from="1763083442046" duration="6412000" />
+      <workItem from="1763188247303" duration="4797000" />
+      <workItem from="1763360912432" duration="12538000" />
+      <workItem from="1763439927251" duration="517000" />
+      <workItem from="1763440469153" duration="94000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

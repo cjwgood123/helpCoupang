@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}"
+      xmlns:th="http://www.thymeleaf.org">
+<th:block layout:fragment="content">
+    <script>
+
+        function passwordValidate() {
+            const checkflag = passwordCheck();
+
+            if (checkflag) {
+                const formData = new FormData();
+                const form = document.getElementById('findIdForm');
+                // email 찾기 or 휴대폰찾기 구분값
+                const checkUse = $('#useCheck').val();
+
+                if ('email' == checkUse) {
+                    formData.append('nm', form.querySelector('#name4').value);
+                    formData.append('aId', form.querySelector('#aId2').value);
+                    formData.append('encEmail', form.querySelector('#encemail2').value);
+                } else {
+                    formData.append('nm', form.querySelector('#name3').value);
+                    formData.append('aId', form.querySelector('#aId').value);
+                    formData.append('encUserTel', form.querySelector('#encUserTel2').value);
+                }
+                const encPwdNew = $("#encPwdNew1").val();
+                formData.append('encPwdNew', encPwdNew);
+
+                fetch('/ko/user/updatePassword', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': document.getElementById("csrf").value
+                    }
+                }).then(response => {
+                    if (!response.ok) {
+                        throw new Error('서버 응답 오류');
+                    }
+                    return response.json();
+                }).then(data => {
+                    if (data.success) {
+                        if (confirm("변경된 비밀번호로 다시 로그인해주세요")) {
+                            // 로그아웃 처리 후 홈으로 이동
+                            fetch('/ko/user/logout', {
+                                method: 'POST',
+                                credentials: 'same-origin',
+                                headers: {
+                                    'X-CSRF-TOKEN': document.getElementById("csrf").value
+                                }
+                            }).then(response => {
+                                if(response.ok) {
+                                    window.location.href = '/ko/main/home';
+                                } else {
+                                    // 로그아웃 실패 시에도 홈으로 이동 (세션 무효화를 위해)
+                                    window.location.href = '/ko/main/home';
+                                }
+                            }).catch(error => {
+                                console.error('로그아웃 중 오류 발생:', error);
+                                // 오류 발생 시에도 홈으로 이동
+                                window.location.href = '/ko/main/home';
+                            });
+                        }
+                    } else {
+                        alert('이전과 동일한 비밀번호 입니다.');
+                    }
+                }).catch(error => {
+                        alert('서버 오류가 발생했습니다. 나중에 다시 시도해주세요');
+                    }
+                )
+            }
+        }
+
+
+
+        function validate() {
+            const valiname = $("#name1").val();
+            const valiPhone = $("#encUserTel").val();
+            if (!valiname) {
+                alert("이름을 입력하세요");
+                return false
+            }
+            if (!valiPhone) {
+                alert("휴대폰번호를 입력하세요");
+                return false
+            }
+            return true;
+        }
+
+        function validate2() {
+            const valiname2 = $("#name2").val();
+            const valiEmail2 = $("#encEmail").val();
+            if (!valiname2) {
+                alert("이름을 입력하세요");
+                return false
+            } else if (!valiEmail2) {
+                alert("이메일을 입력하세요");
+                return false
+            }
+            return true;
+        }
+
+        function validate3() {
+            const valiname3 = $("#name3").val();
+            const valiAid = $("#aId").val();
+            const valencUserTel3 = $("#encUserTel2").val();
+
+            if (!valiname3) {
+                alert("이름을 입력하세요");
+                return false
+            } else if (!valiAid) {
+                alert("아이디를 입력하세요");
+                return false
+            } else if (!valencUserTel3) {
+                alert("휴대폰 번호를 입력하세요");
+            }
+            return true;
+        }
+        function validate4() {
+            const valiname3 = $("#name4").val();
+            const valiAid = $("#aId2").val();
+            const encEmail = $("#encemail2").val();
+
+            if (!valiname3) {
+                alert("이름을 입력하세요");
+                return false
+            } else if (!valiAid) {
+                alert("아이디를 입력하세요");
+                return false
+            } else if (!encEmail) {
+                alert("이메일을 입력하세요");
+            }
+            return true;
+        }
+
+
+        function findIdNameAndPhone() {
+            if (validate()) {
+                const formData = new FormData();
+                // 원하는 필드만 FormData에 추가
+                const form = document.getElementById('findIdForm');
+                formData.append('nm', form.querySelector('#name1').value);
+                formData.append('encUserTel', form.querySelector('#encUserTel').value);
+
+                fetch('/ko/user/findIdByParam', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': document.getElementById("csrf").value
+                    }
+                }).then(response => {
+                    if (!response.ok) {
+                        throw new Error('서버 응답 오류');
+                    }
+                    return response.json();
+                }).then(data => {
+                    if (data.success) {
+                        // 성공 시 팝업 띄우기
+                        const contstr = data.aId
+                        openModalPopupFindId(true, "회원님의 아이디는 " + contstr + "&nbsp" + "입니다");
+                    } else if (data.notFound) {
+                        alert('아이디와 PW를 다시 확인 부탁드립니다.');
+                    }
+                })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('관리자에게 문의해주세요(02-6940-4050)');
+                    });
+            }
+        }
+
+        function findIdNameAndEmail() {
+            if (validate2()) {
+                const formData = new FormData();
+                // 원하는 필드만 FormData에 추가
+                const form = document.getElementById('findIdForm');
+                formData.append('nm', form.querySelector('#name2').value);
+                formData.append('encEmail', form.querySelector('#encEmail').value);
+
+                fetch('/ko/user/findIdByParam', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': document.getElementById("csrf").value
+                    }
+                }).then(response => {
+                    if (!response.ok) {
+                        throw new Error('서버 응답 오류');
+                    }
+                    return response.json();
+                }).then(data => {
+                    if (data.success) {
+                        // 성공 시 팝업 띄우기
+                        console.log(data);
+                        const contstr = data.aId
+                        openModalPopupFindId(true, "회원님의 아이디는 " + contstr + "&nbsp" + "입니다");
+                    } else if (data.notFound) {
+                        alert('아이디 / Email 을 다시 확인 부탁드립니다.');
+                    }
+                })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('서버 오류가 발생했습니다. 나중에 다시 시도해주세요.');
+                    });
+            }
+        }
+
+        function findPwNmAidPhone(param) {
+            if(param){
+                if (validate4()) {
+                    const formData = new FormData();
+                    $("#useCheck").val('email');
+
+                    const form = document.getElementById('findIdForm');
+                    formData.append('nm', form.querySelector('#name4').value);
+                    formData.append('aId', form.querySelector('#aId2').value);
+                    formData.append('encEmail', form.querySelector('#encemail2').value);
+
+                    fetch('/ko/user/findPasswordByParam', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-CSRF-TOKEN': document.getElementById("csrf").value
+                        }
+                    }).then(response => {
+                        if (!response.ok) {
+                            throw new Error('서버 응답 오류');
+                        }
+                        return response.json();
+                    }).then(data => {
+                        if (data.success) {
+                            // 성공 시 팝업 띄우기
+                            openModalPopupFindPw(true,'');
+                        } else if (data.notFound) {
+                            alert('입력하신 정보와 일치하는 계정이 없습니다');
+                            window.location.reload();
+
+                        }
+                    })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            alert('서버 오류가 발생했습니다. 나중에 다시 시도해주세요.');
+                        });
+                }
+            }else{
+                validate3();
+                const formData = new FormData();
+                // 원하는 필드만 FormData에 추가
+                const form = document.getElementById('findIdForm');
+                formData.append('nm', form.querySelector('#name3').value);
+                formData.append('aId', form.querySelector('#aId').value);
+                formData.append('encUserTel', form.querySelector('#encUserTel2').value);
+
+                fetch('/ko/user/findPasswordByParam', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': document.getElementById("csrf").value
+                    }
+                }).then(response => {
+                    if (!response.ok) {
+                        throw new Error('서버 응답 오류');
+                    }
+                    return response.json();
+                }).then(data => {
+                    if (data.success) {
+                        // 성공 시 팝업 띄우기
+                        openModalPopupFindPw(true,'');
+                    } else if (data.notFound) {
+                        alert('입력하신 정보와 일치하는 계정이 없습니다');
+                        window.location.reload();
+                    }
+                })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('서버 오류가 발생했습니다. 나중에 다시 시도해주세요.');
+                    });
+            }
+
+        }
+
+        function passwordCheck() {
+            var password = $('#encPwdNew').val();
+            var password2 = $('#encPwdNew1').val();
+            var score = 0;
+            var specialflag = false;
+
+            if (!password) {
+                alert("새로운 비밀번호를 입력해 주세요");
+                return false;
+            }
+            if (!password2) {
+                alert("새로운 비밀번호 확인을 입력해 주세요");
+                return false;
+            }
+            if (password != password2) {
+                alert("비밀번호확인의 값이 올바르지 않습니다");
+                return false;
+            }
+
+            if (password.match(/[A-Za-z]/i)) {
+                score++;
+            }
+            if (password.match(/\d+/)) score++;
+            if (password.match(/[!,@,#,$,%,^,&,*,(,),-,_]/)) {
+                specialflag = true;
+            }
+
+            if (password.match(/\s/g)) {
+                alert("공백 문자는 입력하실 수 없습니다.");
+                return false;
+            }
+            if (password.match(/(\w)\1\1\1/)) {
+                alert("동일한 문자(숫자)를  4회 연속 사용할 수 없습니다");
+                return false;
+            }
+            if (password.match(/(0123)|(1234)|(2345)|(3456)|(4567)|(5678)|(6789)|(7890)/)) {
+                alert("연속된 숫자는 사용할 수 없습니다");
+                return false;
+            }
+            if (password.length < 8) {
+                alert("비밀번호는 최소 8자 이상입니다.");
+                return false;
+            }
+            if (score < 2) {
+                alert("영문과 숫자를 모두 사용하여 입력해 주세요.");
+                return false;
+            }
+            if (!specialflag) {
+                alert("비밀번호에는 최소 하나의 특수문자가 포함되어야 합니다.");
+                return false;
+            }
+            return true;
+        }
+
+    </script>
+
+
+    <style>
+        .div_box {
+            border: 3px solid #ddd;
+            padding: 30px 30px 0px 30px;
+        }
+
+        .div_group {
+            float: left;
+            width: 320px;
+            margin: 10px;
+            text-align: center;
+        }
+    </style>
+
+    <!-- start #container -->
+    <div id="container">
+        <div class="con_head">
+            <div class="vis_bg">
+                <img src="/static/images/main_renewal/sub/vis_top_about.jpg" alt=""/>
+            </div>
+            <div class="max_wid">
+                <h2>아이디/비밀번호 찾기<span>Search ID/PW</span></h2>
+                <p class="path">
+                    <a href="javascript:goHome();" class="home">HOME</a><span class="arr">&gt;</span>
+                    <span>아이디/비밀번호 찾기</span>
+                </p>
+            </div>
+        </div>
+        <!-- start #contents -->
+        <div id="contents">
+            <div class="cont760">
+                <form id="findIdForm" method="post">
+                    <input type="hidden" id="useCheck" value="">
+                    <div class="container">
+                        <div class="text-area">
+                            <h2>아이디 찾기</h2>
+                            <p class="mgb10">* 회원가입시 입력하신 휴대폰번호 또는 이메일 주소를 입력하시면 일치하는 아이디를 찾아드립니다.</p>
+
+                            <!-- 아이디찾기 box -->
+                            <div class="div_box mgb20">
+                                <div class="div_group">
+                                    <div class="bbsV form-group">
+                                        <table class="bbsVtop mgb20">
+                                            <colgroup>
+                                                <col width="110">
+                                                <col width="*">
+                                            </colgroup>
+                                            <tbody>
+                                            <tr>
+                                                <th><label for="name">이름 <span class="sred">*</span></label></th>
+                                                <td class="subject">
+                                                    <input type="text" id="name1" name="nm" placeholder="이름 입력">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th><label for="birthdate">휴대폰번호 <span class="sred">*</span></label>
+                                                </th>
+                                                <td class="subject">
+                                                    <input type="text" id="encUserTel" name="encUserTel"
+                                                           placeholder="휴대폰번호 입력">
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <a href="javascript:findIdNameAndPhone()" class="btnBRed"><span>찾기</span></a>
+                                    </div>
+                                </div>
+                                <div class="div_group">
+
+                                    <div class="bbsV form-group">
+                                        <table class="bbsVtop mgb20">
+                                            <colgroup>
+                                                <col width="110">
+                                                <col width="*">
+                                            </colgroup>
+                                            <tbody>
+                                            <tr>
+                                                <th><label for="name">이름 <span class="sred">*</span></label></th>
+                                                <td class="subject">
+                                                    <input type="text" id="name2" name="nm" placeholder="이름 입력">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th><label for="birthdate">이메일주소 <span class="sred">*</span></label>
+                                                </th>
+                                                <td class="subject">
+                                                    <input type="text" id="encEmail" name="encEmail"
+                                                           placeholder="이메일 주소 입력">
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <a href="javascript:findIdNameAndEmail()" class="btnBRed"><span>찾기</span></a>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+
+                            <h2>비밀번호 찾기</h2>
+                            <p class="mgb10">* 회원가입시 입력하신 휴대폰번호 또는 이메일주소를 입력하고 인증을 완료하면 비밀번호를 재 설정할 수 있습니다.</p>
+
+                            <!-- 비밀번호 찾기 box -->
+                            <div class="div_box">
+                                <div class="div_group">
+
+                                    <div class="bbsV form-group">
+                                        <table class="bbsVtop mgb20">
+                                            <colgroup>
+                                                <col width="110">
+                                                <col width="*">
+                                            </colgroup>
+                                            <tbody>
+                                            <tr>
+                                                <th><label for="name">이름 <span class="sred">*</span></label></th>
+                                                <td class="subject">
+                                                    <input type="text" id="name3" name="nm" placeholder="이름 입력">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th><label for="userid">아이디 <span class="sred">*</span></label></th>
+                                                <td class="subject">
+                                                    <input type="text" id="aId" name="aId" placeholder="아이디 입력">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th><label for="birthdate">휴대폰번호
+                                                    <span class="sred">*</span></label>
+                                                </th>
+                                                <td class="subject">
+                                                    <input type="text" id="encUserTel2" name="encUserTel"
+                                                           placeholder="휴대폰번호 입력">
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <a href="javascript:findPwNmAidPhone()" class="btnBRed"><span>찾기</span></a>
+                                    </div>
+                                </div>
+                                <div class="div_group">
+
+                                    <div class="bbsV form-group">
+                                        <table class="bbsVtop mgb20">
+                                            <colgroup>
+                                                <col width="110">
+                                                <col width="*">
+                                            </colgroup>
+                                            <tbody>
+                                            <tr>
+                                                <th><label for="name4">이름 <span class="sred">*</span></label></th>
+                                                <td class="subject">
+                                                    <input type="text" id="name4" name="nm" placeholder="이름 입력">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th><label for="aId2">아이디 <span class="sred">*</span></label></th>
+                                                <td class="subject">
+                                                    <input type="text" id="aId2" name="aId" placeholder="아이디 입력">
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <th><label for="encemail2">이메일주소 <span class="sred">*</span></label>
+                                                </th>
+                                                <td class="subject">
+                                                    <input type="text" id="encemail2" name="encemail" placeholder="이메일 주소 입력">
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <a href="javascript:findPwNmAidPhone('param')" class="btnBRed"><span>찾기</span></a>
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+                </form>
+            </div>
+
+
+        </div>
+
+
+    </div>
+    </div>
+    <!-- end #contents -->
+    </div>
+    <!-- end #container -->
+
+
+</th:block>
+</html>

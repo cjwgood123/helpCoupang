@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="30 seconds">
+    <contextListener class="ch.qos.logback.classic.jul.LevelChangePropagator">
+        <resetJUL>true</resetJUL>
+    </contextListener>
+
+    <logger name="org.springframework.security" level="INFO" />
+    <!-- DispatcherServlet 로그 줄이기 -->
+    <logger name="org.springframework.web.servlet.DispatcherServlet" level="INFO" />
+    <!-- 정적 리소스 매핑 로그 줄이기 -->
+    <logger name="org.springframework.web.servlet.resource" level="WARN" />
+    <!-- Security FilterChain 로그 줄이기 -->
+    <logger name="org.springframework.security.web.FilterChainProxy" level="INFO" />
+    <!-- HttpSessionSecurityContextRepository 로그 줄이기 -->
+    <logger name="org.springframework.security.web.context.HttpSessionSecurityContextRepository" level="INFO" />
+
+
+    <!-- log4jdbc -->
+    <logger name="jdbc.sqlonly" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="SERVICE_ROLLING_ASYNC"/>
+    </logger>
+
+    <logger name="jdbc.sqltiming" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="SERVICE_ROLLING_ASYNC"/>
+    </logger>
+1
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+        <appender-ref ref="SERVICE_ROLLING_ASYNC" />
+        <appender-ref ref="ERROR_ROLLING_ASYNC" />
+    </root>
+
+    <!-- 콘솔 로그 -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>[%d{yyyy-MM-dd HH:mm:ss.SSS}|%-5level|%logger{36}:%line] %msg%n</pattern>
+        </layout>
+    </appender>
+
+    <!-- 서비스 로그 -->
+    <appender name="SERVICE_ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${catalina.base}/logs/service.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <FileNamePattern>${catalina.base}/logs/service_%d{yyyyMMdd}.log</FileNamePattern>
+        </rollingPolicy>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>[%d{yyyy-MM-dd HH:mm:ss.SSS}|%-5level|%logger{36}:%line] %msg%n</pattern>
+        </layout>
+        <maxHistory>30</maxHistory>
+    </appender>
+
+    <!-- 에러 로그 -->
+    <appender name="ERROR_ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <File>${catalina.base}/logs/error.log</File>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <FileNamePattern>${catalina.base}/logs/error_%d{yyyyMMdd}.log</FileNamePattern>
+        </rollingPolicy>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>[%d{yyyy-MM-dd HH:mm:ss.SSS}|%-5level|%logger{36}:%line] %msg%n</pattern>
+        </layout>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>INFO</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <maxHistory>30</maxHistory>
+    </appender>
+
+    <!-- 비동기 처리 -->
+    <appender name="SERVICE_ROLLING_ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="SERVICE_ROLLING" />
+    </appender>
+
+    <appender name="ERROR_ROLLING_ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="ERROR_ROLLING" />
+    </appender>
+</configuration>

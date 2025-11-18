@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}" xmlns:th="http://www.thymeleaf.org">
+<th:block layout:fragment="content">
+
+	<!-- start #container -->
+	<div id="container">
+		<!-- 210727 syh 수정 -->
+		<div class="con_head">
+			<div class="vis_bg">
+				<img src="/static/images/main_renewal/sub/vis_top_online.jpg" alt="" />
+			</div>
+			<div class="max_wid">
+				<h2><th:block th:text="#{header.apply.채용공고}"/><span th:text="#{header.apply.온라인_지원}"></span></h2>
+				<p class="path">
+					<a href="javascript:goHome();" class="home">HOME</a><span class="arr">&gt;</span>
+					<a th:href="@{/{lang}/apply/applyList(lang=${#locale.language})}">[[#{header.apply.온라인_지원}]]</a><span class="arr">&gt;</span>
+					<span th:text="#{header.apply.채용공고}"></span>
+				</p>
+			</div>
+		</div>
+		<!-- //210727 syh 수정 -->
+
+		<!-- start #contents -->
+		<div id="contents">
+
+			<!-- 210727 syh 수정 -->
+			<div class="cont1000">
+
+				<ol id="tabMenu" class="tabType1000 t4 mgb20">
+					<li id="tab_" class="active"><a href="javascript:goCate('');"><span>전체(All)</span></a></li>
+					<li id="tab_1000"><a href="javascript:goCate('1000');"><span>상시채용(Upcoming)</span></a></li>
+					<li id="tab_1001"><a href="javascript:goCate('1001');"><span>어학원(Pagoda)</span></a></li>
+					<li id="tab_1002"><a href="javascript:goCate('1002');"><span>파고다원(Pagoda One)</span></a></li>
+					<li id="tab_1003" class="end"><a href="javascript:goCate('1003');"><span>출강(Pagoda Outsourcing)</span></a></li>
+
+				</ol>
+
+				<!-- bbs List Start -->
+				<div class="bbsL">
+					<table th:summary="#{header.apply.채용공고}">
+					<caption th:text="#{header.apply.채용공고}"/>
+					<colgroup>
+						<col width="10%"/>
+						<col width="12%"/>
+						<col width="*" />
+						<col width="15%"/>
+						<col width="10%"/>
+					</colgroup>
+					<thead>
+					<tr>
+						<th scope="col">No</th>
+						<th scope="col">Category</th>
+						<th scope="col">Title</th>
+						<th scope="col">Date</th>
+						<th scope="col">Hit</th>
+					</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="noticeO"><span>notice</span></td>
+							<td><span>Pagoda One</span></td>
+							<td class="subject"><a href="javascript:View(632)">PAGODA ONE [ONLINE - Foreign or Korean] : Online 1:1 Native or Bilingual English Teacher	</a>
+								<img src="/static/images/main_renewal/icon_J.png">
+								<img src="/static/images/main_renewal/icon_K.png">
+							</td>
+							<td>2025.01.16</td>
+							<td>357</td>
+						</tr>
+						<tr>
+							<td class="noticeO"><span>notice</span></td>
+							<td><span>Pagoda One</span></td>
+							<td class="subject"><a href="javascript:View(625)">PAGODA ONE [ONLINE - Foreign or Korean] : Online 1:1 Native or Bilingual English Teacher	</a>
+								<img src="/static/images/main_renewal/icon_J.png">
+							</td>
+							<td>2025.01.07</td>
+							<td>1416</td>
+						</tr>
+						<tr>
+							<td class="noticeO"><span>notice</span></td>
+							<td><span>Pagoda</span></td>
+							<td class="subject"><a href="javascript:View(600)">PAGODA ONE [ONLINE - Foreign or Korean] : Online 1:1 Native or Bilingual English Teacher	</a>
+								<img src="/static/images/main_renewal/icon_K.png">
+							</td>
+							<td>2025.01.08</td>
+							<td>4928</td>
+						</tr>
+						<tr>
+							<td class="noticeO"><span>notice</span></td>
+							<td><span>Pagoda One</span></td>
+							<td class="subject"><a href="javascript:View(1)">PAGODA ONE [ONLINE - Foreign or Korean] : Online 1:1 Native or Bilingual English Teacher	</a>
+							</td>
+							<td>2024.05.22</td>
+							<td>1347</td>
+						</tr>
+						<tr>
+							<td>10</td>
+							<td><span>Pagoda Academy</span></td>
+							<td class="subject"><a href="javascript:View(643)">PAGODA ONE [ONLINE - Foreign or Korean] : Online 1:1 Native or Bilingual English Teacher	</a>
+								<img src="/static/images/main_renewal/icon_J.png">
+							</td>
+							<td>2024.12.18</td>
+							<td>441</td>
+						</tr>
+						<tr>
+							<td>9</td>
+							<td><span>Pagoda One</span></td>
+							<td class="subject"><a href="javascript:View(642)">PAGODA ONE [ONLINE - Foreign or Korean] : Online 1:1 Native or Bilingual English Teacher	</a>
+							</td>
+							<td>2024.09.02</td>
+							<td>526</td>
+						</tr>
+						<tr>
+							<td>8</td>
+							<td><span>Pagoda One</span></td>
+							<td class="subject"><a href="javascript:View(641)">PAGODA ONE [ONLINE - Foreign or Korean] : Online 1:1 Native or Bilingual English Teacher	</a>
+								<img src="/static/images/main_renewal/icon_K.png">
+							</td>
+							<td>2025.01.07</td>
+							<td>1336</td>
+						</tr>
+					</tbody>
+					</table>
+				</div>
+				<!-- bbs List End -->
+
+				<!-- Paging Start -->
+				<div class="pageN">
+					<div class="page">
+						<img src="/static/images/common/btn_first.gif" alt="맨앞으로"><img src="/static/images/common/btn_prev.gif" alt="이전">
+						<span><strong>1</strong><a href="#none" onclick="fnPageList(2);">2</a></span>
+						<img src="/static/images/common/btn_next.gif" alt="다음"><a href="#none" onclick="fnPageList(2);"><img src="/static/images/common/btn_last.gif" alt="맨뒤로"></a>
+					</div>
+				</div>
+
+			</div>
+			<!-- //210727 syh 수정 -->
+
+		</div>
+		<!-- end #contents -->
+	</div>
+	<!-- end #container -->
+	<form name="listForm" method="post" id="listForm" action="bbsList">
+		<input type="hidden" name="pageIndex" id="pageIndex" value=""/>
+		<input type="hidden" name="site_gubun" id="site_gubun" value=""/>
+	</form>
+
+<script type="text/javascript">
+	//페이징 이동 함수
+	function fnPageList(pageIndex) {
+		$("#pageIndex").val(pageIndex);
+		$("#listForm").submit();
+	}
+
+	function View(idx){
+		$("#listForm").attr("action","applyView/"+idx);
+		$("#listForm").submit();
+	}
+    function goCate( site_gubun ){
+        location.href = '<c:url value="/en/apply/applyList" />'+'?site_gubun='+site_gubun;
+    }
+</script>
+
+
+</th:block>
+</html>

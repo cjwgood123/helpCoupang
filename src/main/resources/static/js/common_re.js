@@ -1,0 +1,341 @@
+var mobilecheck = function () {
+     var check = false;
+     (function(a,b){if(/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine|fennec|hiptop|iemobile|ip(hone|od)|iris|kindle|lge |maemo|midp|mmp|mobile.+firefox|netfront|opera m(ob|in)i|palm( os)?|phone|p(ixi|re)\/|plucker|pocket|psp|series(4|6)0|symbian|treo|up\.(browser|link)|vodafone|wap|windows ce|xda|xiino/i.test(a)||/1207|6310|6590|3gso|4thp|50[1-6]i|770s|802s|a wa|abac|ac(er|oo|s\-)|ai(ko|rn)|al(av|ca|co)|amoi|an(ex|ny|yw)|aptu|ar(ch|go)|as(te|us)|attw|au(di|\-m|r |s )|avan|be(ck|ll|nq)|bi(lb|rd)|bl(ac|az)|br(e|v)w|bumb|bw\-(n|u)|c55\/|capi|ccwa|cdm\-|cell|chtm|cldc|cmd\-|co(mp|nd)|craw|da(it|ll|ng)|dbte|dc\-s|devi|dica|dmob|do(c|p)o|ds(12|\-d)|el(49|ai)|em(l2|ul)|er(ic|k0)|esl8|ez([4-7]0|os|wa|ze)|fetc|fly(\-|_)|g1 u|g560|gene|gf\-5|g\-mo|go(\.w|od)|gr(ad|un)|haie|hcit|hd\-(m|p|t)|hei\-|hi(pt|ta)|hp( i|ip)|hs\-c|ht(c(\-| |_|a|g|p|s|t)|tp)|hu(aw|tc)|i\-(20|go|ma)|i230|iac( |\-|\/)|ibro|idea|ig01|ikom|im1k|inno|ipaq|iris|ja(t|v)a|jbro|jemu|jigs|kddi|keji|kgt( |\/)|klon|kpt |kwc\-|kyo(c|k)|le(no|xi)|lg( g|\/(k|l|u)|50|54|\-[a-w])|libw|lynx|m1\-w|m3ga|m50\/|ma(te|ui|xo)|mc(01|21|ca)|m\-cr|me(rc|ri)|mi(o8|oa|ts)|mmef|mo(01|02|bi|de|do|t(\-| |o|v)|zz)|mt(50|p1|v )|mwbp|mywa|n10[0-2]|n20[2-3]|n30(0|2)|n50(0|2|5)|n7(0(0|1)|10)|ne((c|m)\-|on|tf|wf|wg|wt)|nok(6|i)|nzph|o2im|op(ti|wv)|oran|owg1|p800|pan(a|d|t)|pdxg|pg(13|\-([1-8]|c))|phil|pire|pl(ay|uc)|pn\-2|po(ck|rt|se)|prox|psio|pt\-g|qa\-a|qc(07|12|21|32|60|\-[2-7]|i\-)|qtek|r380|r600|raks|rim9|ro(ve|zo)|s55\/|sa(ge|ma|mm|ms|ny|va)|sc(01|h\-|oo|p\-)|sdk\/|se(c(\-|0|1)|47|mc|nd|ri)|sgh\-|shar|sie(\-|m)|sk\-0|sl(45|id)|sm(al|ar|b3|it|t5)|so(ft|ny)|sp(01|h\-|v\-|v )|sy(01|mb)|t2(18|50)|t6(00|10|18)|ta(gt|lk)|tcl\-|tdg\-|tel(i|m)|tim\-|t\-mo|to(pl|sh)|ts(70|m\-|m3|m5)|tx\-9|up(\.b|g1|si)|utst|v400|v750|veri|vi(rg|te)|vk(40|5[0-3]|\-v)|vm40|voda|vulc|vx(52|53|60|61|70|80|81|83|85|98)|w3c(\-| )|webc|whit|wi(g |nc|nw)|wmlb|wonu|x700|yas\-|your|zeto|zte\-/i.test(a.substr(0,4)))check = true})(navigator.userAgent||navigator.vendor||window.opera);
+     return check;
+}
+if(mobilecheck()){
+	$("head").append('<link type="text/css" rel="stylesheet" href="/css/main_re_m.css"/>')
+}
+
+
+$(document).ready(function(){
+	// gnb
+	$("#gnb .dep1").mouseover(function(){
+		$("#gnb .dep1").each(function(){
+			$(this).removeClass("on");
+		});
+		$(this).addClass("on");
+	});
+	$("#gnb").mouseleave(function(){
+		$("#gnb .dep1").each(function(){
+			$(this).removeClass("on");
+		});
+	});
+
+	// gnbsub
+	$("#gnbsub .dep1").mouseover(function(){
+		$("#gnbsub .dep1").each(function(){
+			$(this).removeClass("on");
+		});
+		$(this).addClass("on");
+	});
+	$("#gnbsub").mouseleave(function(){
+		$("#gnbsub .dep1").each(function(){
+			$(this).removeClass("on");
+		});
+	});
+
+	// footer
+	$(".f_site .heading").click(function(){
+		if(!$(this).siblings("ul").hasClass("on")){
+			$(this).siblings("ul").addClass("on");
+		}else{
+			$(this).siblings("ul").removeClass("on");
+		}
+	});
+	$(".f_site").mouseleave(function(){
+		$(this).children("ul").removeClass("on");
+	});
+});
+
+// RESIZE
+$(window).load(function(){
+	var theWindow = $(window);
+	var bg = $(".vis_bg img");
+	var aspectRatio = bg.width()/bg.height();
+
+	function resizeBg(){
+		if((theWindow.width()/159) < aspectRatio){
+			bg.removeClass().addClass("bgheight");
+			var bgWid = bg.width()/2;
+			bg.css({"margin-left":-bgWid + "px", "margin-top":0 });
+		}else{
+			bg.removeClass().addClass("bgwidth");
+			var bgHeight = bg.height()/2;
+			bg.css({"margin-top":-bgHeight + "px", "margin-left":0 });
+		}
+	}
+
+	$(window).resize(function(){
+		var aspectRatio = bg.width()/bg.height();
+		resizeBg();
+	}).trigger("resize");
+
+});
+
+
+
+
+// 마이페이지 / 개인정보 (비밀번호) 모달 팝업  ,   Type 에 따라 비밀번호  검증 로직
+async function checkPw(type) {
+	let password;
+
+	if (type === 'modify') {
+		password = document.getElementById("encPwdNew3").value;
+	} else {
+		password = document.getElementById("encPwdNew8").value;
+	}
+
+	if (!password) {
+		alert("비밀번호를 입력해주세요.");
+		return;
+	}
+
+	try {
+		const response = await fetch('/ko/mypage/checkPassword', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'X-CSRF-TOKEN': document.getElementById("csrf").value
+			},
+			body: JSON.stringify({ password: password })
+		});
+
+		if (!response.ok) {
+			throw new Error('서버 응답 오류');
+		}
+
+		const result = await response.json();
+
+		if (result.success) {
+			if (type === 'modify') {
+				location.href = "/ko/mypage/personInfo";
+			} else {
+				location.href = "/ko/mypage/unsubscribe";
+			}
+		} else {
+			alert("비밀번호가 일치하지 않습니다.");
+		}
+	} catch (error) {
+		console.error(error);
+		alert("비밀번호 확인 중 오류가 발생했습니다.");
+	}
+}
+
+
+// ------------------------------ 팝업별   열기 닫기 버튼 ------------------------------------ //
+
+function openLoginPopup(completeRegister, hideJoinButton) {
+    document.getElementById('loginPopup').style.display = 'block';
+    if (completeRegister) {
+        document.getElementById('loginButtonComplete').hidden = false;
+        document.getElementById('loginButtonComplete').disabled = false;
+        document.getElementById('loginButton').disabled = true;
+        document.getElementById('loginButton').hidden = true;
+    } else {
+        document.getElementById('loginButtonComplete').disabled = true;
+        document.getElementById('loginButtonComplete').hidden = true;
+        document.getElementById('loginButton').hidden = false;
+        document.getElementById('loginButton').disabled = false;
+    }
+    // 회원가입 버튼 숨김 처리
+    var joinBtn = document.querySelector('.login-footer-left');
+    var footer = document.querySelector('.login-footer');
+    if (hideJoinButton) {
+        if (joinBtn) joinBtn.style.display = 'none';
+        if (footer) footer.classList.add('single');
+    } else {
+        if (joinBtn) joinBtn.style.display = '';
+        if (footer) footer.classList.remove('single');
+    }
+}
+
+
+function closeLoginPopup() {
+	document.getElementById('loginPopup').style.display = 'none';
+}
+function goHome(){
+	$.cookie('pageNum',0,{ path: "/" });
+	location.href = "/ko/main/home";
+}
+
+
+
+function openModalPopup(bgstat,modalcont) {
+	if(bgstat){
+		$("#modalPopup").addClass("bgon");
+	}else{
+		$("#modalPopup").removeClass("bgon");
+	}
+	if(modalcont!=""){
+		$("#modalPopup").find(".modal-body-staticContent").hide();
+		$("#modalPopup").find(".modal-body-userContent").html(modalcont);
+		$("#modalPopup").find(".modal-body-userContent").show();
+	}else{
+		$("#modalPopup").find(".modal-body-userContent").hide();
+		$("#modalPopup").find(".modal-body-staticContent").show();
+	}
+	$("#modalPopup").show();
+
+}
+function openModalPopupFindId(bgstat,modalcont) {
+	if(bgstat){
+		$("#modalPopupFindId").addClass("bgon");
+	}else{
+		$("#modalPopupFindId").removeClass("bgon");
+	}
+	if(modalcont!=""){
+		$("#modalPopupFindId").find(".modal-body-staticContent").hide();
+		$("#modalPopupFindId").find(".modal-body-userContent").html(modalcont);
+		$("#modalPopupFindId").find(".modal-body-userContent").show();
+	}else{
+		$("#modalPopupFindId").find(".modal-body-userContent").hide();
+		$("#modalPopupFindId").find(".modal-body-staticContent").show();
+	}
+	$("#modalPopupFindId").show();
+
+}
+
+function openmodalPopupFindId2(bgstat,modalcont) {
+	if(bgstat){
+		$("#modalPopupFindId2").addClass("bgon");
+	}else{
+		$("#modalPopupFindId2").removeClass("bgon");
+	}
+	if(modalcont!=""){
+		$("#modalPopupFindId2").find(".modal-body-staticContent").hide();
+		$("#modalPopupFindId2").find(".modal-body-userContent").html(modalcont);
+		$("#modalPopupFindId2").find(".modal-body-userContent").show();
+	}else{
+		$("#modalPopupFindId2").find(".modal-body-userContent").hide();
+		$("#modalPopupFindId2").find(".modal-body-staticContent").show();
+	}
+	$("#modalPopupFindId2").show();
+
+}
+function openModalPopupFindPw(bgstat,modalcont) {
+	if(bgstat){
+		$("#modalPopupFindPw").addClass("bgon");
+	}else{
+		$("#modalPopupFindPw").removeClass("bgon");
+	}
+	if(modalcont!=""){
+		$("#modalPopupFindPw").find(".modal-body-staticContent").hide();
+		$("#modalPopupFindPw").find(".modal-body-userContent").html(modalcont);
+		$("#modalPopupFindPw").find(".modal-body-userContent").show();
+	}else{
+		$("#modalPopupFindPw").find(".modal-body-userContent").hide();
+		$("#modalPopupFindPw").find(".modal-body-staticContent").show();
+	}
+	$("#modalPopupFindPw").show();
+
+}
+
+//마이페이지_개인정보수정_팝업
+function openModalmodalMypage(bgstat,modalcont) {
+	if(bgstat){
+		$("#modalMypage").addClass("bgon");
+	}else{
+		$("#modalMypage").removeClass("bgon");
+	}
+	if(modalcont!=""){
+		$("#modalMypage").find(".modal-body-staticContent").hide();
+		$("#modalMypage").find(".modal-body-userContent").html(modalcont);
+		$("#modalMypage").find(".modal-body-userContent").show();
+	}else{
+		$("#modalMypage").find(".modal-body-userContent").hide();
+		$("#modalMypage").find(".modal-body-staticContent").show();
+	}
+	$("#modalMypage").show();
+
+}
+//마이페
+// 이지_회원탈퇴 비밀번화 확인 팝업
+function openModalUnsubscribe(bgstat,modalcont) {
+	if(bgstat){
+		$("#unSubscribe").addClass("bgon");
+	}else{
+		$("#unSubscribe").removeClass("bgon");
+	}
+	if(modalcont!=""){
+		$("#unSubscribe").find(".modal-body-staticContent").hide();
+		$("#unSubscribe").find(".modal-body-userContent").html(modalcont);
+		$("#unSubscribe").find(".modal-body-userContent").show();
+	}else{
+		$("#unSubscribe").find(".modal-body-userContent").hide();
+		$("#unSubscribe").find(".modal-body-staticContent").show();
+	}
+	$("#unSubscribe").show();
+
+}
+
+
+//마이페이지_PW수정_팝업
+function openModalMypagepw(bgstat,modalcont) {
+	if(bgstat){
+		$("#modalMypagepw").addClass("bgon");
+	}else{
+		$("#modalMypagepw").removeClass("bgon");
+	}
+	if(modalcont!=""){
+		$("#modalMypagepw").find(".modal-body-staticContent").hide();
+		$("#modalMypagepw").find(".modal-body-userContent").html(modalcont);
+		$("#modalMypagepw").find(".modal-body-userContent").show();
+	}else{
+		$("#modalMypagepw").find(".modal-body-userContent").hide();
+		$("#modalMypagepw").find(".modal-body-staticContent").show();
+	}
+	$("#modalMypagepw").show();
+
+}
+
+
+function openProfileCompletePopup(bgstat, modalContentHtml) {
+	const $popup = $("#profileCompletePopup");
+
+	if (bgstat) {
+		$popup.addClass("bgon");
+	} else {
+		$popup.removeClass("bgon");
+	}
+
+	if (modalContentHtml !== "") {
+		$popup.find(".modal-body-staticContent").hide();
+		$popup.find(".modal-body-userContent").html(modalContentHtml);
+		$popup.find(".modal-body-userContent").show();
+	} else {
+		$popup.find(".modal-body-userContent").hide();
+		$popup.find(".modal-body-staticContent").show();
+	}
+
+	$popup.show();
+}
+
+
+function closeModalPopup() {
+	document.getElementById('modalPopup').style.display = 'none';
+}
+
+function closeModalPopupId() {
+	document.getElementById('modalPopupFindId').style.display = 'none';
+}
+
+function closeModalPopupPw() {
+	document.getElementById('modalPopupFindPw').style.display = 'none';
+}
+
+function closemodalMypage() {
+	document.getElementById('modalMypage').style.display = 'none';
+}
+
+function closemodalMypagepw() {
+	document.getElementById('modalMypagepw').style.display = 'none';
+}
+
+function closemodalUnSub() {
+	document.getElementById('modalMypage').style.display = 'none';
+}
+
+function closeUnsubscribePopup() {
+    document.getElementById('unSubscribe').style.display = 'none';
+}

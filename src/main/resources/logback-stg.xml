@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <logger name="jdbc.connection" level="INFO" additivity="false">
+        <appender-ref ref="SERVICE_ROLLING_ASYNC"/>
+        <appender-ref ref="ERROR_ROLLING_ASYNC"/>
+    </logger>
+
+    <logger name="jdbc.resultset" level="INFO" additivity="false">
+        <appender-ref ref="SERVICE_ROLLING_ASYNC"/>
+        <appender-ref ref="ERROR_ROLLING_ASYNC"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="SERVICE_ROLLING_ASYNC" />
+        <appender-ref ref="ERROR_ROLLING_ASYNC" />
+    </root>
+
+</configuration>

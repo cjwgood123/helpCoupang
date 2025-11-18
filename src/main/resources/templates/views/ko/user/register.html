@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}" xmlns:th="http://www.thymeleaf.org">
+<th:block layout:fragment="content">
+    <style>
+        .authMsg {
+            color: blue; /* 파란색으로 표시 */
+            margin-left: 10px; /* 입력란과 버튼 사이의 간격 */
+        }
+
+        #authCodeContainer {
+            align-items: center; /* 세로로 중앙 정렬 */
+            margin-top: 10px; /* 간격 조정 */
+        }
+    </style>
+
+    <!-- start #container -->
+    <div id="container">
+        <div class="con_head">
+            <div class="vis_bg">
+                <img src="/static/images/main_renewal/sub/vis_top_about.jpg" alt=""/>
+            </div>
+            <div class="max_wid">
+                <h2>회원가입<span>잡파고다에 오신 것을 환영합니다.</span></h2>
+                <p class="path">
+                    <a href="javascript:goHome();" class="home">HOME</a><span class="arr">&gt;</span>
+                    <span>회원가입</span><span class="arr">&gt;</span>
+                    <span>정보입력</span>
+                </p>
+            </div>
+        </div>
+        <!-- start #contents -->
+        <div id="contents">
+            <div class="cont760">
+
+
+                <div class="container">
+
+                    <div class="step-indicator">
+<!--                        <div class="circle1 off"><span>본인인증</span></div>-->
+                        <div class="circle2 off"><span>약관동의</span></div>
+                        <div class="circle3 on"><span>정보입력</span></div>
+                        <div class="circle4 off"><span>가입완료</span></div>
+                    </div>
+
+                    <div class="text-area"><h2>회원가입 정보</h2></div>
+
+                    <div class="bbsV">
+                        <form name="registerform" id="registerform" method="post" action="/ko/user/register" enctype="multipart/form-data">
+                            <input type="hidden" id="csrf" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                            <input type="hidden" name="roleCd" value="000206"/>
+                            <input type="hidden" id="mailcnt" name="mailcnt" value="0"/>
+                            <div class="form-group">
+                                <table class="bbsVtop">
+                                    <colgroup>
+                                        <col width="130">
+                                        <col width="*">
+                                    </colgroup>
+                                    <tbody>
+                                    <tr>
+                                        <th><label for="aId">아이디 <span class="sred">*</span></label></th>
+                                        <td class="subject">
+                                            <div class="button-group">
+                                                <input type="text" id="aId" name="aId" placeholder="6~12자 영문, 숫자 사용" maxlength="12" style="width:300px;"/>
+                                                <span id="id-error" style="color: red;margin-left:5px;"></span>
+                                                <span id="id-good" style="color: blue;margin-left:5px;"></span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><label for="passwd">비밀번호 <span class="sred">*</span></label></th>
+                                        <td class="subject">
+                                            <input type="password" id="passwd" name="encPwdNew" placeholder="8~20자의 영문, 숫자, 특수문자 조합" maxlength="20" style="width:300px;"/>
+                                            <span id="pw-error" class="authMsg" style="color: red;"></span>
+                                            <span id="pw-good" class="authMsg" style="color: blue;"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><label for="passwd2">비밀번호 확인 <span class="sred">*</span></label></th>
+                                        <td class="subject">
+                                            <input type="password" id="passwd2" placeholder="비밀번호 확인" maxlength="20" style="width:300px;"/>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <th><label for="name">이름 <span class="sred">*</span></label></th>
+                                        <td class="subject">
+                                            <input type="text" id="name" name="nm" placeholder="이름 입력" style="width:300px;"/>
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <th><label for="email">이메일 <span class="sred">*</span></label></th>
+                                        <td class="subject">
+                                            <div>
+                                                <input type="text" id="emailId" name="emailId" required style="width:100px;"/>
+                                                @
+                                                <input type="text" id="emailDomain" name="emailDomain" required style="width:120px;"/>
+                                                <select id="domainSelect" onchange="handleDomainChange()" style="width:100px;">
+                                                    <option value="직접입력">직접입력</option>
+                                                    <option value="naver.com">네이버</option>
+                                                    <option value="daum.net">다음</option>
+                                                    <option value="gmail.com">Gmail</option>
+                                                    <option value="hanmail.net">한메일</option>
+                                                </select>
+                                                <button type="button" id="findUseEmail" class="btn_s_blue" onclick="checkEmail()">인증요청</button>
+                                                <span id="authsendMail" class="authMsg"></span>
+                                            </div>
+                                            <input type="hidden" id="email" name="encEmail" value=""/>
+                                            <div id="authCodeContainer" style="display: none">
+                                                <input type="text" id="authCode" name="authCode" placeholder="인증번호 입력" required maxlength="5" style="width:200px"/>
+                                                <button type="button" id="verifyAuthCode" class="btn_s_blue" onclick="checkRandomCode()">인증확인</button>
+                                                <span id="authMsg" class="authMsg"></span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><label for="birthdate">생년월일 <span class="sred">*</span></label></th>
+                                        <td class="subject">
+                                            <input type="text" id="birthdate" name="encBirth" placeholder="생년월일 8자리 입력(-제외)" maxlength="8" style="width:170px"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th><label for="phoneNumber">전화번호 <span class="sred">*</span></label></th>
+                                        <td class="subject">
+                                            <div>
+                                                <select id="countryCode" style="width:130px">
+                                                    <option value="KR">대한민국 (+82)</option>
+                                                    <!-- 다른 국가 코드 옵션 추가 -->
+                                                </select>
+                                                <input type="text" id="phoneNumber" name="encUserTel" placeholder="전화번호 입력" maxlength="12" style="width:200px"/>
+                                                <button type="button" id="findUsePhone" class="btn_s_blue" onclick="checkPhone()">중복확인</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!--<span class="sred">※ 입사지원서 기재내용이 허위임이 판정될 때는 그 내용의 중요성에 관계없이 합격(입사)를 취소함.</span>-->
+                            <div class="bbsBtn">
+                                <div class="btncenter">
+                                    <a href="javascript:doJoin()" class="btnBRed"><span>가입완료</span></a>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // 중복 체크 상태 변수들
+        var isEmailDuplicate = false;
+        var isPhoneDuplicate = false;
+        var isEmailVerified = false;
+        
+        /////ready////////////////////////////////////////////////////////////////////////////////////
+        $(document).ready(function () {
+            $('#aId').on('blur', function () {
+                var userId = $(this).val();
+                // 6~12자 영문, 숫자만 허용하는 정규식
+                var idRegex = /^[a-zA-Z0-9]{6,12}$/;
+                if (!idRegex.test(userId)) {
+                    $('#id-good').text("");
+                    $('#id-error').text("아이디는 6~12자 영문, 숫자만 사용 가능합니다.");
+                    $(this).focus();
+                    return;
+                }
+                if (userId.length > 0) {
+                    fetch('/ko/user/findIdLive', {
+                        method: 'POST',
+                        body: JSON.stringify({aId: userId}),
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.getElementById("csrf").value
+                        }
+                    }).then(response => {
+                        if (!response.ok) {
+                            throw new Error('서버 응답 오류');
+                        }
+                        return response.json();
+                    }).then(data => {
+                        if (data.success) {
+                            $('#id-good').text("사용가능한 아이디 입니다")
+                            $('#id-error').text("")
+                        } else {
+                            console.log("사용불 가능한 ID ")
+                            $('#id-good').text("")
+                            $('#id-error').text("사용할수 없는 아이디 입니다. 다른 아이디를 입력해주세요")
+                            $('#aId').focus();
+                        }
+                    })
+                }
+            });
+            $('#passwd').on('blur', function () {
+                var passwd = $(this).val();
+                if (passwd.length > 0) {
+                    // 비밀번호 유효성 검사
+                    var regex = /^(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])[a-z\d!@#$%^&*]{8,20}$/;
+                    if (!regex.test(passwd)) {
+                        alert("8~20자 영문 소문자, 숫자, 특수문자를 사용해주세요.");
+                        $(this).val(''); // 입력 필드 초기화
+                        $(this).focus(); // 포커스 다시 설정
+                    }
+                }
+            });
+
+            $('#passwd2').on('blur', function () {
+                var passwdConfirm = $(this).val();
+                var passwd = $('#passwd').val();
+                if (passwdConfirm.length > 0) {
+                    // 비밀번호 일치 여부 확인
+                    if (passwd !== passwdConfirm) {
+                        alert("비밀번호가 일치하지 않습니다.");
+                        $(this).val(''); // 입력 필드 초기화
+                        $(this).focus(); // 포커스 다시 설정
+                    }
+                }
+            });
+
+        });
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////end ready
+        //////////////////////////////////////////////////////////////////////////////////////////////////////validate function
+        // 이메일 인증 요청 버튼
+        function checkEmail() {
+            //이메일 validation 체크 먼저 하고 .
+            var cnt = $("#mailcnt").val();
+            var chkEmail = $("#email").val();
+
+            if (chkEmail) {
+                fetch('/ko/user/findEmailLive', {
+                    method: 'POST',
+                    body: JSON.stringify({encEmail: chkEmail}),
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.getElementById("csrf").value
+                    }
+                }).then(response => {
+                    if (!response.ok) {
+                        throw new Error('서버 응답 오류');
+                    }
+                    return response.json();
+                }).then(data => {
+                    if (data.success) {
+                        // 중복이 아닌 경우
+                        isEmailDuplicate = false;
+                        $('#authCodeContainer').show()
+                        alert("인증번호 발송 되었습니다. ");
+                        $("#mailcnt").val(cnt + 1);
+                        if (cnt > 0) {
+                            var button = document.getElementById('findUseEmail');
+                            button.style.backgroundColor = 'gray';
+                            button.style.color = 'white';
+                            button.disabled = true;
+                            document.getElementById('authsendMail').innerText = '메일이 재발송 되었습니다.';
+                        }
+                    } else {
+                        // 중복인 경우
+                        isEmailDuplicate = true;
+                        const contstr = data.aId
+                        openModalPopupFindId(true, "회원님의 아이디는 " + contstr + "&nbsp" + "입니다");
+                    }
+                })
+            }
+
+        }
+
+        function checkRandomCode() {
+            // 입력된 인증번호 가져오기
+            var inputCode = document.getElementById("authCode").value;
+
+            // 서버에 요청을 보내 인증번호를 확인
+            if (inputCode) {
+                fetch('/ko/user/checkRandomCode', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.getElementById("csrf").value
+                    },
+                    body: JSON.stringify({authCode: inputCode}),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.result === 'success') {
+                            isEmailVerified = true;
+                            var button = document.getElementById('verifyAuthCode');
+                            document.getElementById('authMsg').innerText = '인증이 완료되었습니다.';
+//style ,  변경
+                            button.style.backgroundColor = 'gray';
+                            button.style.color = 'white';
+                            button.disabled = true;
+
+                        } else {
+                            isEmailVerified = false;
+                            alert('인증번호를 다시 입력해주세요');
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+            } else {
+                alert('인증번호를 입력해주세요');
+            }
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////// 핸드폰 중복 확인
+        function checkPhone() {
+            var phoneNumber = $("#phoneNumber").val();
+            if (phoneNumber) {
+                fetch('/ko/user/checkPhone', {
+                    method: 'POST',
+                    body: JSON.stringify({encUserTel: phoneNumber}),
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.getElementById("csrf").value
+                    }
+                }).then(response => {
+                    if (!response.ok) {
+                        throw new Error('서버 응답 오류');
+                    }
+                    return response.json();
+                }).then(data => {
+                    if (data.success) {
+                        // 중복이 아닌 경우
+                        isPhoneDuplicate = false;
+                        alert("사용 가능한 핸드폰 번호입니다");
+                    } else if (!data.aId) {
+                        //DBN에 등록되어있지만 , id가 null인경우
+                        isPhoneDuplicate = false;
+                        alert('관리자에게 문의해주세요(02-6940-4050)');
+                    } else {
+                        //중복인 경우
+                        isPhoneDuplicate = true;
+                        const contstr = data.aId;
+                        $("#modalPopupFindId .modal-header h2").text("가입된 계정");
+                        openModalPopupFindId(true, "회원님의 아이디는 " + contstr + "&nbsp" + "입니다");
+                    }
+                })
+            }
+
+
+        }
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////인증코드
+
+
+
+        function handleDomainChange() {
+            var domainSelect = document.getElementById('domainSelect');
+            var emailDomain = document.getElementById('emailDomain');
+
+            if (domainSelect.value === '직접입력') {
+                emailDomain.value = '';
+                emailDomain.readOnly = false;
+                emailDomain.focus();
+            } else {
+                emailDomain.value = domainSelect.value;
+                emailDomain.readOnly = true;
+            }
+
+            combineEmail();
+        }
+
+        function combineEmail() {
+            var emailId = document.getElementById('emailId').value;
+            var emailDomain = document.getElementById('emailDomain').value;
+            var fullEmail = document.getElementById('email');
+
+            fullEmail.value = emailId + '@' + emailDomain;
+            $("#encEmail").val(fullEmail);
+        }
+
+        // 이메일 ID나 도메인이 변경될 때마다 전체 이메일 주소 업데이트
+        document.getElementById('emailId').addEventListener('input', combineEmail);
+        document.getElementById('emailDomain').addEventListener('input', combineEmail);
+
+        //////////////////////////////////////////////////////////////////////////////////////////////////////////////////submit
+        function doJoin() {
+            var re = /^[a-z A-Z 0-9\-_\-.]+@[a-z A-Z 0-9\-]+(\.[a-z A-Z 0-9 \-]+)+$/;
+            // 패스워드 체크
+            BasicPass = false;
+
+            // 기본체크
+            if ($('#aId').val() == "") {
+                alert("아이디를 입력해주세요");
+                $('#aId').focus();
+                return;
+            } else if ($('#passwd').val() == "") {
+                alert("비밀번호를 입력해주세요");
+                $('#passwd').focus();
+                return;
+            } else if ($('#passwd2').val() == "") {
+                alert("비밀번호확인을  입력해주세요");
+                $('#passwd2').focus();
+                return;
+            } else if ($('#passwd').val() != $('#passwd2').val()) {
+                alert("비밀번호확인의 값이 올바르지 않습니다.");
+                $('#passwd').focus();
+                return;
+            } else if ($('#name').val() == "") {
+                alert("이름을 입력해 주세요");
+                $('#name').focus();
+                return;
+            } else if ($('#email').val() == "") {
+                alert("이메일 주소를 입력해주세요");
+                $('#email').focus();
+                return;
+            } else if (!re.test($('#email').val())) {
+                alert("이메일 주소가 형식에 맞지 않습니다.");
+                $('#email').focus();
+                return;
+            } else if ($('#birthdate').val() == '') {
+                alert("생년월일을 입력해 주세요");
+                $('#birthdate').focus();
+                return;
+            } else if ($('#phoneNumber').val() == '') {
+                alert("전화번호를 입력해 주세요");
+                $('#phoneNumber').focus();
+                return;
+            } else if ($('#authCode').val() == '') {
+                alert("이메일 인증번호를 입력해 주세요");
+                $('#authCode').focus();
+                return;
+            } else {
+                BasicPass = true;
+            }
+
+            if (!BasicPass) {
+                return;
+            }
+            // 패스워드 체크
+            passwdPass = false;
+
+            var MemberID = $('#email').val();
+            var password = $('#passwd').val();
+
+            var score = 0;
+            var specialflag = false;
+
+            if (password.match(/[A-Za-z]/i)) {
+                score++;
+            }
+
+            if (password.match(/\d+/)) score++;
+            if (password.match(/[!,@,#,$,%,^,&,*,(,),-,_]/)) specialflag = true;
+            if (password.match(/\s/g)) {
+                alert("공백 문자는 입력하실 수 없습니다.");
+                return;
+            }
+            if (password.match(/(\w)\1\1\1/)) {
+                alert("동일한 문자(숫자)를  4회 연속 사용할 수 없습니다");
+                return;
+            }
+            if (password.match(/(0123)|(1234)|(2345)|(3456)|(4567)|(5678)|(6789)|(7890)/)) {
+                alert("연속된 숫자는 사용할 수 없습니다");
+                return;
+            }
+            if (MemberID != '') {
+                if (password.search(MemberID) != -1) {
+                    alert("아이디는 비밀번호에 사용할 수 없습니다.");
+                    $("#passwd").val(password.replace(MemberID, ''));
+                    return;
+                }
+            }
+            if (password.length > 0 && password.length < 8) {
+                alert("비밀번호는 최소 8자 이상입니다.");
+                return;
+            } else {
+                if (password.length > 0 && score < 2) {
+                    alert("영문과 숫자를 모두 사용하여 입력해 주세요.");
+                    return;
+                } else if (specialflag == false && password.length > 0 && password.length < 10) {
+                    alert("영문과 숫자만 사용하신 경우 10자리 이상 입력하셔야 합니다.");
+                    return;
+                } else if (password.length > 0) {
+                    passwdPass = true;
+                } else {
+                    alert("사용 가능한 비밀번호로 설정해주세요.");
+                    return;
+                }
+            }
+
+            if (passwdPass && BasicPass) {
+                // 중복 체크 및 이메일 인증 상태 확인
+                if (isEmailDuplicate) {
+                    alert("이미 가입된 이메일입니다. 다른 이메일을 사용해주세요.");
+                    $('#emailId').focus();
+                    return;
+                }
+                
+                if (isPhoneDuplicate) {
+                    alert("이미 가입된 전화번호입니다. 다른 전화번호를 사용해주세요.");
+                    $('#phoneNumber').focus();
+                    return;
+                }
+                
+                if (!isEmailVerified) {
+                    alert("이메일 인증을 완료해주세요.");
+                    $('#authCode').focus();
+                    return;
+                }
+                
+                $('#passwd').val(password);
+                $('#passwd3').val(password)
+                $('#registerform').submit();
+            }
+        }
+    </script>
+</th:block>
+</html>

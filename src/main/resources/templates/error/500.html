@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}">
+<th:block layout:fragment="content">
+
+<div id="container">
+    <div class="con_head">
+        <div class="vis_bg">
+            <img src="/static/images/main_renewal/sub/vis_top_online.jpg" alt="" />
+        </div>
+        <div class="max_wid">
+            <h2>Error Page<span>페이지 오류</span></h2>
+            <p class="path">
+                <a href="/ko/main/home" class="home">HOME</a><span class="arr">&gt;</span>
+                <span>Error Page</span>
+            </p>
+        </div>
+    </div>
+    
+    <!-- start #contents -->
+    <div id="contents">
+        <div class="cont760">
+            <!-- pageError -->
+            <div class="pageError">
+                <section class="error1">
+                    <th:block th:if="${#locale.language != 'en'}">
+                        <article>
+                            <p class="cmt1">잡파고다 홈페이지를 방문해 주시는 여러분께 감사 드립니다.</p>
+                            <p class="cmt2">서버에서 일시적인 오류가 발생했습니다.<br/>이 화면이 보여지는 이유는 다음과 같습니다.</p>
+                            <ul class="listBox">
+                                <li>서버의 일시적인 과부하 또는 점검 중인 경우</li>
+                                <li>요청하신 페이지에 일시적인 문제가 있는 경우</li>
+                                <li>시스템 점검 또는 업데이트 중인 경우</li>
+                            </ul>
+                            <p class="cmt2">
+                                <span>문제를 해결하기 위해</span>
+                                <strong>잠시 후 다시 시도</strong><span>하거나</span><br/>
+                                <span>잡파고다 메인 페이지로 이동하세요.</span>
+                            </p>
+                            <div class="btn_area">
+                                <a href="javascript:location.reload()" class="btn_prev">다시 시도</a>
+                                <a href="/ko/main/home" class="btn_home">홈으로 이동</a>
+                            </div>
+                        </article>
+                    </th:block>
+                    <th:block th:if="${#locale.language == 'en'}">
+                        <h1 class="errorTitle">
+                            <span>500</span>
+                            <em>Internal Server Error</em>
+                        </h1>
+                        <article>
+                            <p class="cmt1">Thank you for visiting the JOB PAGODA homepage.</p>
+                            <p class="cmt2">A temporary error occurred on the server.<br/>The reason why this screen is shown is as follows:</p>
+                            <ul class="listBox">
+                                <li>Temporary server overload or maintenance in progress</li>
+                                <li>Temporary problem with the requested page</li>
+                                <li>System maintenance or update in progress</li>
+                            </ul>
+                            <p class="cmt2">
+                                <span>To solve the problem,</span>
+                                <strong>try again later</strong><span> or</span><br/>
+                                <span>go to the JOB PAGODA main page.</span>
+                            </p>
+                            <div class="btn_area">
+                                <a href="javascript:location.reload()" class="btn_prev">Try Again</a>
+                                <a href="/en/main/home" class="btn_home">Go Home</a>
+                            </div>
+                        </article>
+                    </th:block>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* 500 에러페이지 스타일 */
+.pageError {width:600px; margin:0 auto; padding:40px 0; text-align:center}
+.errorTitle {margin-bottom:30px}
+.errorTitle span {display:inline-block; height:60px; padding-left:70px; line-height:62px; margin-bottom:15px; font-size:40px; color:#474747; background:url("/static/images/common/ico_errpage.png") no-repeat left center; background-size:contain; font-weight:bold}
+.errorTitle em {position:relative; display:block; line-height:24px; padding-bottom:30px; font-size:20px; color:#474747; font-weight:normal}
+.errorTitle em:after {position:absolute; content:""; display:block; left:50%; bottom:0; margin-left:-20px; width:40px; height:3px; background:#c4bfbf}
+.cmt1 {font-size:18px; color:#474747; line-height:24px; margin-bottom:20px; font-weight:bold}
+.cmt2 {font-size:16px; color:#8c8a8a; line-height:22px; margin-bottom:30px}
+.pageError .listBox {box-sizing:border-box; margin:0 auto 30px; padding-left:100px; text-align:left}
+.pageError .listBox li {font-size:16px; color:#474747; line-height:28px; background:url("/static/images/common/ico_bullet.gif") no-repeat 0 12px; padding-left:20px; margin-bottom:8px}
+.btn_area {margin-top:40px}
+.btn_area a {display:inline-block; padding:12px 30px; margin:0 10px; background:#474747; color:#fff; text-decoration:none; border-radius:5px; font-size:16px; transition:background 0.3s}
+.btn_area a:hover {background:#666}
+.btn_area .btn_home {background:#ff6f68}
+.btn_area .btn_home:hover {background:#ff5252}
+</style>
+
+</th:block>
+</html>

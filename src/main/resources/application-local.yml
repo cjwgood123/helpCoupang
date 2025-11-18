@@ -1,0 +1,51 @@
+#application-local.yml  테스트입니다@
+spring:
+  config:
+    activate:
+      on-profile: local
+
+  oracle:
+    datasource:
+      hikari:
+        driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy
+        jdbc-url: jdbc:log4jdbc:oracle:thin:@(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=192.168.30.20)))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=SCSDB)))
+        username: NPAGODA_B2B
+        password: NPAGODA_B2B
+
+  thymeleaf:
+    cache: false
+    check-template: false
+    check-template-location: false
+
+  web:
+    resources:
+      static-locations: classpath:/static/,file:/upload/
+      cache:
+        period: 0
+
+# 파일 업로드 경로 설정 (로컬)
+file:
+  upload:
+    base-path: /www/htdocs/NFS/b2b_npagoda/files/upload/
+    resume-path: /www/htdocs/NFS/b2b_npagoda/files/upload/RESUME/
+    teacher-file-path: /www/htdocs/NFS/b2b_npagoda/files/upload/TEACHER_FILE/
+    teacher-img-path: /www/htdocs/NFS/b2b_npagoda/files/upload/TEACHER_IMG/
+
+server:
+  port: 8085
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        path: /
+        http-only: true
+        secure: false
+        same-site: lax
+        max-age: 86400
+    encoding:
+      charset: utf-8
+      enabled: true
+      force: true
+logging:
+  file:
+    encoding: UTF-8

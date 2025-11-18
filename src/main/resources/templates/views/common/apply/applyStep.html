@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/main-layout}" xmlns:th="http://www.thymeleaf.org">
+<th:block layout:fragment="content">
+
+    <script src="/static/js/common.js"></script>
+    <script src="/static/js/apply/step1.js"></script>
+    <script src="/static/js/apply/step2.js"></script>
+    <script src="/static/js/apply/step3.js"></script>
+    <script src="/static/js/apply/step5.js"></script>
+    <link type="text/css" rel="stylesheet" href="/css/common.css?ver=20240424"/>
+    <link type="text/css" rel="stylesheet" href="/css/sub.css?ver=20240424"/>
+    <link type="text/css" rel="stylesheet" href="/js/jquery.bxslider.css"/>
+    <link type="text/css" rel="stylesheet" href="/js/jquery/jquery-ui-1.11.1/jquery-ui.min.css"/>
+    <script type="text/javascript" src="/js/jquery-1.11.1.min.js"></script>
+    <script type="text/javascript" src="/js/jquery/jquery-ui-1.11.1/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="/js/jquery.cookie.js"></script>
+    <script type="text/javascript" src="/js/jquery/plugin/jquery.form.js"></script>
+    <script type="text/javascript" src="/js/validation.js"></script>
+    <script type="text/javascript" src="/js/submit.js"></script>
+    <script type="text/javascript" src="/js/jquery.easing.min.js"></script>
+    <script src="/js/jquery.mousewheel.min.js"></script>
+    <script src="/js/jquery.bxslider.js"></script>
+    <script src="/js/common_re.js"></script>
+    <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+    <link type="text/css" rel="stylesheet" th:href="@{/static/css/main_re.css?ver={date}(date=${#dates.format(#dates.createNow(), 'yyyyMMddHHmm')})}"/>
+    <script src="/static/js/main_re.js"></script>
+
+    <!-- 헤더 고정 스크립트 -->
+    <script>
+        // 즉시 실행하여 깜빡임 방지
+        (function() {
+            // DOM이 준비되기 전에도 즉시 실행
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', function() {
+                    $("#header").removeClass("none");
+                });
+            } else {
+                $("#header").removeClass("none");
+            }
+        })();
+        
+        $(document).ready(function() {
+            // ApplyStep 페이지에서는 헤더를 항상 보이도록 설정
+            $("#header").removeClass("none");
+            
+            // 메인 페이지의 슬라이드 관련 이벤트를 비활성화
+            $(window).off('scroll');
+            
+            // 주기적으로 헤더가 숨겨지지 않도록 체크 (더 빠른 주기로 변경)
+            setInterval(function() {
+                if ($("#header").hasClass("none")) {
+                    $("#header").removeClass("none");
+                }
+            }, 500);
+        });
+    </script>
+
+    <!-- 헤더 깜빡임 방지 CSS -->
+    <style>
+        /* ApplyStep 페이지에서 헤더가 숨겨지지 않도록 초기 설정 */
+        #header {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* none 클래스가 적용되어도 강제로 보이도록 */
+        #header.none {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    </style>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var nations = /*[[${nations}]]*/ {};
+    var approval = /*[[${approval}]]*/ {};
+</script>
+
+<script>
+
+    window.onload = function() {
+        if (approval > 0) {
+            document.getElementById('dimmedOverlay').style.display = 'block';
+            document.getElementById('approvalPopup').style.display = 'block';
+        }
+    }
+    function addRow(gubun) {
+        // 최대 개수 제한 설정
+        const maxLimits = {
+            'SH': 5,    // 출신 학력: 5개
+            'LECT': 10, // 강의 경력: 10개
+            'ETC': 3,   // 기타 경력: 3개
+            'CERT': 5   // 자격증: 5개
+        };
+
+        // 현재 개수 확인
+        const currentCount = $(`#DIV_TABLE_${gubun} table[id^="TABLE_${gubun}_"]`).length;
+        
+        // 최대 개수 제한 체크
+        if (maxLimits[gubun] && currentCount >= maxLimits[gubun]) {
+            const limitMessages = {
+                'SH': '출신 학력은 최대 5개까지 등록 가능합니다.',
+                'LECT': '강의 경력은 최대 10개까지 등록 가능합니다.',
+                'ETC': '기타 경력은 최대 3개까지 등록 가능합니다.',
+                'CERT': '자격증은 최대 5개까지 등록 가능합니다.'
+            };
+            alert(limitMessages[gubun]);
+            return;
+        }
+
+        let html = $('#DIV_ADDROW_' + gubun).html();
+
+        // 마지막 ID 번호 가져오기
+        let lastId = $(`#DIV_TABLE_${gubun} table[id^="TABLE_${gubun}_"]`).last().attr('id');
+        let lastNo = lastId ? parseInt(lastId.split('_')[2]) : 0;
+        let newNo = lastNo + 1;
+
+        // name 보호
+        html = html.replace(/name="(.*?)"/g, (match, p1) => {
+            return `name="__PROTECT__${p1}__PROTECT__"`;
+        });
+
+        // ✅ 이벤트 파라미터 치환 (JS 안에서 '_no_' → '3')
+        html = html.replaceAll(`'_no_'`, `'${newNo}'`);
+
+        // ✅ id, name 등 일반적인 _no_ → _3 치환
+        html = html.replaceAll('_no_', `_${newNo}`);
+
+        // name 복원
+        html = html.replace(/__PROTECT__(.*?)__PROTECT__/g, '$1');
+
+        // append
+        $('#DIV_TABLE_' + gubun).append(html);
+    }
+
+
+
+    // 테이블 삭제 함수
+    function deleteRow(gubun) {
+        const $tables = $(`#DIV_TABLE_${gubun} table[id^="TABLE_${gubun}_"]`);
+        if (gubun === "SH" && $tables.length <= 1) {
+            alert("출신 학력은 적어도 1개 이상 입력하셔야 합니다.");
+            return;
+        }
+        $tables.last().remove();
+    }
+
+    function closePopup() {
+        window.location.href = '/ko/main/home';
+    }
+
+
+</script>
+<style>
+    #dimmedOverlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 9998;
+    }
+
+    #approvalPopup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        z-index: 9999;
+        max-width: 400px;
+        width: 90%;
+        font-family: 'Noto Sans KR', sans-serif;
+        text-align: center;
+    }
+
+    #approvalPopup p {
+        font-size: 15px;
+        color: #333;
+        line-height: 1.6;
+        margin-bottom: 24px;
+    }
+
+    #approvalPopup button {
+        padding: 10px 24px;
+        background-color: #d62424;
+        border: none;
+        color: white;
+        font-size: 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+    #approvalPopup button:hover {
+        background-color: #b91d1d;
+    }
+
+    .profile-button-left {
+        background-color: #d71920; /* 빨간색 */
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        margin-right: 10px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .profile-button-right {
+        background-color: #555; /* 회색 */
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .close-button {
+        float: right;
+        font-size: 18px;
+        cursor: pointer;
+        margin-top: -35px;
+    }
+
+    .bbsVtop th.last {
+        width: 100px;
+        height: 18px;
+        padding: 8px 5px 4px 5px;
+        color: #333;
+        font-size: 12px;
+        font-weight: bold;
+        text-align: center;
+        border-bottom: 1px solid #7c7c7c;
+        vertical-align: top;
+    }
+
+    .bbsVtop td.last {
+        height: 25px;
+        padding: 3px 10px 4px 10px;
+        color: #666666;
+        border-bottom: 1px solid #7c7c7c;
+        line-height: 1.3;
+        background: #fff;
+    }
+
+    /* 테이블 스타일 */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    /* 이미지 업로드 영역 */
+    .image-cell {
+        vertical-align: top;
+        text-align: center;
+    }
+
+    .image-upload-container {
+        text-align: center;
+    }
+
+    .image-upload-container img {
+        width: 120px;
+        height: 120px;
+        border: 1px solid #ccc;
+    }
+
+    .upload-label {
+        display: block;
+        margin-top: 10px;
+        background-color: #f0f0f0;
+        padding: 5px;
+        border: 1px solid #ccc;
+        cursor: pointer;
+    }
+
+    #deleteButton {
+        margin-top: 5px;
+        background-color: #ff4d4d;
+        color: white;
+        border: none;
+        padding: 5px;
+    }
+
+    /* General table styling */
+    .styled-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 16px;
+        font-family: Arial, sans-serif;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .styled-table thead tr {
+        background-color: #009879;
+        color: #ffffff;
+        text-align: left;
+    }
+
+    .styled-table th,
+    .styled-table td {
+        padding: 12px 15px;
+    }
+
+    .styled-table tbody tr {
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .styled-table tbody tr:nth-of-type(even) {
+        background-color: #f3f3f3;
+    }
+
+    .styled-table tbody tr:nth-of-type(odd) {
+        background-color: #ffffff;
+    }
+
+    .styled-table tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    /* ✅ 모든 input, select 공통 스타일 적용 */
+    input,
+    select {
+        padding: 4px;
+        margin-right: 5px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 12px;
+    }
+
+    /* 버튼 스타일 */
+    .bbsBtnR .btn-add-row,
+    .bbsBtnR .btn-delete-row {
+        display: inline-block;
+        padding: 10px 20px;
+        color: #fff;
+        background-color: #009879;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    .bbsBtnR .btn-add-row:hover,
+    .bbsBtnR .btn-delete-row:hover {
+        background-color: #007b5e;
+    }
+</style>
+<body class="main_re">
+<!--컨텐츠 영역-->
+<div>
+    <input type="hidden" id="csrf" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+    <div th:insert="fragments/applyStepFragement.html:: applyStep_contents" style="display: none">></div>
+</div>
+<div id="dimmedOverlay" style="display: none;"></div>
+
+<div id="approvalPopup" style="display: none;">
+    <p>
+        <strong th:text="${session.loginName + '님'}"></strong><br>
+        프로필 수정 요청이 접수되어<br>
+        관리자 승인 대기 중입니다.<br>
+        완료 시까지 추가 수정은 불가합니다.
+    </p>
+    <button onclick="closePopup()">확인</button>
+</div>
+
+</body>
+<div id="wrap">
+    <!-- start #container -->
+    <div id="container">
+        <div class="con_head">
+            <div class="vis_bg">
+                <img src="/images/main_renewal/sub/vis_top_online.jpg" alt=""/>
+            </div>
+            <!--상단 헤더  메뉴  절차   순서 영역 ---------------------------------------------------------------------->
+            <div class="max_wid">
+                <h2>지원서 작성<span>APPLY ONLINE</span></h2>
+                <p class="path">
+                    <a href="javascript:goHome();" class="home">HOME</a><span class="arr">&gt;</span>
+                    <a href="bbsList">온라인지원</a><span class="arr">&gt;</span>
+                    <span>지원서 작성</span>
+                </p>
+            </div>
+        </div>
+        <!-- start #contents -->
+        <div id="contents">
+            <div class="applyStep">
+                <!-- STEP 1 -->
+                <form name="form01" id="form01" method="post" enctype="multipart/form-data">
+                    <div class="applyStep1" id="applyStep1" th:insert="~{fragments/applyStepFragement.html::applyStep_1}">
+                    </div>
+                </form>
+                <!-- HTML -->
+                <div class="cont760">
+                    <div class="cont_apply">
+                        <div class="applyStep2" id="applyStep2" th:insert="~{fragments/applyStepFragement.html::applyStep_2}" style="display: none">
+                        </div>
+                        <div class="applyStep3" id="applyStep3" th:insert="~{fragments/applyStepFragement.html::applyStep_3}" style="display: none">
+                        </div>
+                        <form id="fileform" enctype="multipart/form-data">
+                            <div class="applyStep4" id="applyStep4" th:insert="~{fragments/applyStepFragement.html::applyStep_4}" style="display: none">
+                            </div>
+                        </form>
+                        <div class="applyStep5" id="applyStep5" th:insert="~{fragments/applyStepFragement.html::applyStep_5}" style="display: none">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer" th:insert="fragments/footer.html:: footer"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function step1Validation() {
+        if (!$("#apply_enm").val()){
+            alert("영문이름을 입력해주세요");
+            return false;
+        } else if (!$("input[name='sexCd']:checked").val())  {
+            alert("성별을 선택해주세요");
+            return false;
+        } else  if(!$("#nationalityCd").val()) {
+            alert("국적을 선택해주세요");
+            return false;
+        }else if(!$("#addr1").val()) {
+            alert("주소를 입력해주세요");
+            return false;
+        }else if(!$("#addr2").val())  {
+            alert("상세 주소를 입력해주세요");
+            return false;
+        }
+        return true;  // 모든 검증을 통과하면 true 반환
+    }
+    function step2Validation() {
+        if (!$("#school_nm_1").val()){
+            alert("학교명을 입력해주세요");
+            return false;
+        }
+        return true;  // 모든 검증을 통과하면 true 반환
+    }
+
+    function step5Validation() {
+        if (!$("#category_sel0").val()){
+            alert("지원과목을 선택해주세요");
+            return false;
+        }
+        if (!$('input[name="workHoursCode"]:checked').val()) {
+            alert("근무시간을 선택해주세요");
+            return false;
+        }
+        if (!$('#lect_yy').val()) {
+            alert('강의 가능 연도를 선택해주세요.');
+            return false;
+        }
+        if (!$('#lect_mm').val()) {
+            alert('강의 가능 월을 선택해주세요.');
+            return false;
+        }
+        if (!$('#lect_dd').val()) {
+            alert('강의 가능 일을 선택해주세요.');
+            return false;
+        }
+        if (!$('#site_gubun').val()) {
+            alert('지원 분야를 선택해주세요.');
+            return false;
+        }
+        if (!$('input[name="supportPath"]').val().trim()) {
+            alert('지원 경로를 입력해주세요.');
+            return false;
+        }
+        return true;  // 모든 검증을 통과하면 true 반환
+    }
+
+    async function insertApproval() {
+        const trainerKey = document.querySelector('input[name="trainerKey"]').value;
+        const locale = 'ko'; // 필요시 동적으로 변경
+
+        try {
+            const response = await fetch(`/ko/apply/insertApplyApproval?trainerKey=${encodeURIComponent(trainerKey)}`);
+            const result = await response.json();
+
+            // 실패한 HTTP 응답 처리
+            if (!response.ok) {
+                return false;
+            }
+
+            if (result.success) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (error) {
+            console.error("저장 중 오류:", error);
+            return false;
+        }
+    }
+
+
+    //페이지 이동 공통 함수
+    async function doNext(page) {
+        if (page === '5') {
+            const isConfirmed = confirm("작성 완료 후에는 관리자 승인 후 수정이 가능합니다. 완료하시겠습니까?");
+            if (!isConfirmed) return;
+            const success = await insertApproval();
+            if (success) {
+                // ✅ 잔디 Webhook 전송
+                // fetch("https://wh.jandi.com/connect-api/webhook/19621258/ebb7fed53f918bbb8cc6799f8cdbf647", {
+                //     method: "POST",
+                //     headers: {
+                //         "Content-Type": "application/json"
+                //     },
+                //     body: JSON.stringify({
+                //         body: "✅ 강사 지원서 최종 제출 요청이 도착했습니다!",
+                //         connectColor: "#4CAF50",
+                //         connectInfo: [
+                //             {
+                //                 title: "메일담당자 확인 요청",
+                //             },
+                //             {
+                //                 title: "제출일시",
+                //                 description: new Date().toLocaleString()
+                //             }
+                //         ]
+                //     })
+                // });
+                openProfileCompletePopup(true, '');
+            } else {
+                alert("저장 중 오류가 발생했습니다. 관리자에게 문의해주세요.");
+            }
+        }
+
+        if (page !== '5') {
+            const isConfirmed = confirm('이동 시, 저장되지 않은 내용은 반영되지 않습니다. 마지막 저장 시점 기준으로 처리됩니다.');
+            if (isConfirmed) {
+                moveToNextStep(page);
+            }
+        }
+    }
+
+    //case : 페이지 ,  validate : 각 페이지별 validate , Step1 ~5 각 페이지별 저장로직
+    function doSave(page) {
+        switch (page) {
+            case 1:
+                if(step1Validation()){
+                    applyStep1();
+                }
+                break;
+            case 2:
+                if(step2Validation()){
+                    applyStep2();
+                }
+                break;
+            case 3:
+                    applyStep3();
+                break;
+            case 4:
+                applyStep4();
+                break;
+            case 5:
+                if(step5Validation()){
+                    applyStep5();
+                }
+                break;
+        }
+
+    }
+
+
+    //화면제어
+    function moveToNextStep(currentPage) {
+        const currentFormId = "#form0" + currentPage;
+        const currentStepId = "#applyStep" + currentPage;
+
+        const nextPage = parseInt(currentPage) + 1;
+        const nextFormId = "#form0" + nextPage;
+        const nextStepId = "#applyStep" + nextPage;
+
+        // 현재 form 숨기고
+        $(currentFormId).hide();
+        $(currentStepId).hide();
+
+        // 다음 form 보여주기
+        $(nextFormId).show();
+        $(nextStepId).show();
+    }
+
+
+    function dopPref(currentPage) {
+        const currentFormId = "#form0" + currentPage;
+        const currentStepId = "#applyStep" + currentPage;
+
+        // 1페이지에서 뒤로 가려고 하면 아무 것도 안 하고 리턴 (혹은 경고창 띄우기)
+        if (parseInt(currentPage) === 1) {
+            alert("이미 첫 번째 페이지입니다.");
+            return;
+        }
+
+        const prevPage = parseInt(currentPage) - 1;
+        const prevFormId = "#form0" + prevPage;
+        const prevStepId = "#applyStep" + prevPage;
+
+        // 현재 form 숨기고
+        $(currentFormId).hide();
+        $(currentStepId).hide();
+
+        // 이전 form 보여주기
+        $(prevFormId).show();
+        $(prevStepId).show();
+    }
+
+
+
+    //카카오 주소찾기 api 추가
+    document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('findAddress').addEventListener('click', function () {
+            new daum.Postcode({
+                oncomplete: function (data) {
+                    // 주소 선택 시 실행할 코드
+                    var addr = data.address; // 주소 문자열
+                    var extraAddr = ''; // 참고항목 문자열
+
+                    if (data.addressType === 'R') {
+                        if (data.bname !== '') {
+                            extraAddr += data.bname;
+                        }
+                        if (data.buildingName !== '') {
+                            extraAddr += (extraAddr !== '' ? ', ' + data.buildingName : data.buildingName);
+                        }
+                        if (extraAddr !== '') {
+                            addr += (addr !== '' ? ', ' + extraAddr : extraAddr);
+                        }
+                    }
+
+                    document.getElementById('addr1').value = addr;
+                    // 주소 입력 후 상세주소 필드 보여주기
+                    document.getElementById('detailAddrRow').style.display = 'table-row';
+                }
+            }).open();
+        });
+        
+        // 페이지 로딩 시 해외 거주 기간 초기화
+        initializeResidencePeriods();
+    });
+
+
+
+
+    function calculateResidencePeriod(rowNumber) {
+        const startYear = document.getElementById(`r_startyy_${rowNumber}`)?.value;
+        const startMonth = document.getElementById(`r_startmm_${rowNumber}`)?.value;
+        const endYear = document.getElementById(`r_endyy_${rowNumber}`)?.value;
+        const endMonth = document.getElementById(`r_endmm_${rowNumber}`)?.value;
+
+        if (startYear && startMonth && endYear && endMonth) {
+            const start = new Date(startYear, startMonth - 1);
+            const end = new Date(endYear, endMonth - 1);
+
+            if (end < start) {
+                alert("종료 날짜가 시작 날짜보다 빠를 수 없습니다.");
+                return;
+            }
+
+            const diffTime = end - start;
+            const totalMonths = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+
+            const years = Math.floor(totalMonths / 12);
+            const months = totalMonths % 12;
+
+            document.getElementById(`r_resi_yy_${rowNumber}`).value = years;
+            document.getElementById(`r_resi_mm_${rowNumber}`).value = months;
+
+            updateTotalPeriod();
+        }
+    }
+
+
+    // 페이지 로딩 시 개별 해외 거주 기간 설정
+    function initializeResidencePeriods() {
+        const rows = document.querySelectorAll("input[id^='r_resi_yy_']");
+        rows.forEach(input => {
+            const rowNumber = input.id.split('_')[3]; // r_resi_yy_1 → 1
+            const years = parseInt(input.value) || 0;
+            const months = parseInt(document.getElementById(`r_resi_mm_${rowNumber}`)?.value) || 0;
+            
+            // 개별 기간이 설정되어 있으면 이벤트 리스너 추가
+            if (years > 0 || months > 0) {
+                addEventListeners(rowNumber);
+            }
+        });
+        
+        // 총 기간 업데이트
+        updateTotalPeriod();
+    }
+    
+    //팝업노출함수
+    function showProfileCompletePopup() {
+        document.getElementById("profileCompletePopup").style.display = "flex";
+    }
+    //팝업연계함수
+    function goToEdit() {
+        window.location.href = "/ko/main/home"; // 채용공고 없어서 우선 메인으로
+    }
+
+    function goToRecruit() {
+        window.location.href = "/ko/recruit/list"; // 채용공고 없어서 우선 메인으로
+    }
+
+
+//버튼 스크립트 영역
+    function addEventListeners(rowNumber) {
+        const elements = ['r_startyy', 'r_startmm', 'r_endyy', 'r_endmm'];
+        elements.forEach(elem => {
+            const el = document.getElementById(`${elem}_${rowNumber}`);
+            if (el) {
+                el.addEventListener('change', () => calculateResidencePeriod(rowNumber));
+            }
+        });
+    }
+    function updateTotalPeriod() {
+        let totalYears = 0;
+        let totalMonths = 0;
+
+        const rows = document.querySelectorAll("input[id^='r_resi_yy_']");
+        rows.forEach(input => {
+            const rowNumber = input.id.split('_')[3]; // r_resi_yy_1 → 1
+            const years = parseInt(document.getElementById(`r_resi_yy_${rowNumber}`)?.value) || 0;
+            const months = parseInt(document.getElementById(`r_resi_mm_${rowNumber}`)?.value) || 0;
+
+            totalYears += years;
+            totalMonths += months;
+        });
+
+        totalYears += Math.floor(totalMonths / 12);
+        totalMonths = totalMonths % 12;
+
+        document.getElementById('total_yy').value = totalYears;
+        document.getElementById('total_mm').value = totalMonths;
+    }
+
+
+</script>
+</th:block>
+<!-- modal fragment -->
+<!-- AFTER (신버전 - OK!) -->
+<th:block th:replace="~{fragments/modal :: modalFragment}"/>
+
+</body>
+</html>

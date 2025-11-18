@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}" xmlns:th="http://www.thymeleaf.org">
+<th:block layout:fragment="content">
+    <style>
+        #authMsg {
+            color: blue; /* 파란색으로 표시 */
+            margin-left: 10px; /* 입력란과 버튼 사이의 간격 */
+        }
+
+        #authCodeContainer {
+            display: flex; /* flexbox 사용 */
+            align-items: center; /* 세로로 중앙 정렬 */
+        }
+
+        #authCodeContainer input, #authCodeContainer button {
+            margin: 5px; /* 간격 조정 */
+        }
+
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+        }
+        #container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .con_head {
+            padding: 20px 0;
+            background-color: #f8f8f8;
+        }
+        .con_head h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .con_head h2 span {
+            display: block;
+            font-size: 16px;
+            color: #666;
+        }
+        .path {
+            font-size: 14px;
+            color: #999;
+        }
+        .path .home {
+            color: #333;
+            text-decoration: none;
+        }
+        .path .arr {
+            margin: 0 5px;
+        }
+
+        /* 가입 완료 메시지 */
+        .container {
+            text-align: center;
+            padding-top: 30px;
+        }
+        h1 {
+            font-size: 28px;
+            color: #333;
+        }
+        .message {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+        .warning {
+            font-size: 14px;
+            color: red;
+            margin-top: 10px;
+        }
+
+        /* 버튼 스타일 */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* 버튼 간격 */
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* 메인으로 이동 버튼 */
+        .main-button {
+            background-color: #e7e7e7; /* 기본 회색 */
+            color: #333;
+        }
+
+        /* 프로필 작성 이동 버튼 */
+        .profile-button {
+            background-color: #555555; /* 진한 회색 */
+            color: white;
+        }
+
+        /* 버튼 hover 효과 */
+        button:hover {
+            opacity: 0.9; /* 살짝 어두워짐 */
+        }
+    </style>
+    <!-- start #container -->
+    <div id="container">
+        <div class="con_head">
+            <div class="vis_bg">
+                <img src="/static/images/main_renewal/sub/vis_top_about.jpg" alt="" />
+            </div>
+            <div class="max_wid">
+                <h2>회원가입<span>잡파고다에 오신 것을 환영합니다.</span></h2>
+                <p class="path">
+                    <a href="javascript:goHome();" class="home">HOME</a><span class="arr">&gt;</span>
+                    <span>회원가입</span><span class="arr">&gt;</span>
+                    <span>가입완료</span>
+                </p>
+            </div>
+        </div>
+        <!-- start #contents -->
+        <div id="contents">
+            <div class="cont760">
+
+
+                <div class="container">
+
+                    <div class="step-indicator">
+<!--                        <div class="circle1 off"><span>본인인증</span></div>-->
+                        <div class="circle2 off"><span>약관동의</span></div>
+                        <div class="circle3 off"><span>정보입력</span></div>
+                        <div class="circle4 on"><span>가입완료</span></div>
+                    </div>
+                    </div>
+                    <div class="container">
+                        <h1>안녕하세요</h1>
+                        <p class="message">잡파고다 가입을 축하합니다!</p>
+                        <p class="warning">* 프로필을 작성해주세요. 미 작성 시 지원이 불가합니다.</p>
+                        <div class="button-container">
+                            <button class="main-button" onclick="location.href='main.html'">메인으로 이동</button>
+                            <button class="profile-button" onclick="openLoginPopup('completeRegister', true)">로그인 후 프로필 작성 이동</button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+        <!-- end #contents -->
+    </div>
+    <!-- end #container -->
+</th:block>
+</html>

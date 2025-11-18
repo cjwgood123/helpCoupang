@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}" xmlns:th="http://www.thymeleaf.org">
+<th:block layout:fragment="content">
+
+<script type="text/javascript">
+    function doJoin(){
+        var re=/^[a-z A-Z 0-9\-_\-.]+@[a-z A-Z 0-9\-]+(\.[a-z A-Z 0-9 \-]+)+$/;
+
+        // 패스워드 체크
+        BasicPass = false;
+
+        // 기본체크
+        if(!document.getElementById("agree_yn").checked){
+            alert("개인정보 수집 및 이용에 동의해 주세요. ");
+            document.getElementById("agree_yn").focus();
+        }else if($('#email').val() == ""){
+            alert("이메일 주소를 입력해주세요");
+            $('#email').focus();
+        }else if(!re.test($('#email').val())){
+            alert("이메일 주소가 형식에 맞지 않습니다.");
+            $('#email').focus();
+        }else if($('#passwd').val() == ""){
+            alert("비밀번호를 입력해주세요");
+            $('#passwd').focus();
+        }else if($('#passwd2').val() == ""){
+            alert("비밀번호확인을  입력해주세요");
+            $('#passwd2').focus();
+        }else if( $('#passwd').val() != $('#passwd2').val() ){
+            alert("비밀번호확인의 값이 올바르지 않습니다.");
+            $('#passwd').focus();
+        }else {
+            BasicPass = true;
+        }
+
+        if (!BasicPass) {
+            return;
+        }
+        // 패스워드 체크
+        passwdPass = false;
+
+        var MemberID = $('#email').val();
+        var password = $('#passwd').val();
+
+        var score = 0;
+        var specialflag = false;
+
+        if (password.match(/[A-Za-z]/i)){
+            score++;
+        }
+
+        if (password.match(/\d+/)) score++;
+
+        if (password.match(/[!,@,#,$,%,^,&,*,(,),-,_]/)) specialflag = true;
+
+        if (password.match(/\s/g)) {
+            alert("공백 문자는 입력하실 수 없습니다.");
+            return;
+        }
+
+        if (password.match(/(\w)\1\1\1/)) {
+            alert("동일한 문자(숫자)를  4회 연속 사용할 수 없습니다");
+            return;
+        }
+
+        if (password.match(/(0123)|(1234)|(2345)|(3456)|(4567)|(5678)|(6789)|(7890)/)) {
+            alert("연속된 숫자는 사용할 수 없습니다");
+            return;
+        }
+
+        if (MemberID != '') {
+            if (password.search(MemberID) != -1) {
+                alert("아이디는 비밀번호에 사용할 수 없습니다.");
+                $("#passwd").val(password.replace(MemberID, ''));
+                return;
+            }
+        }
+
+        if(password.length > 0 && password.length < 8){
+            alert("비밀번호는 최소 8자 이상입니다.");
+            return;
+        }
+        else{
+            if(password.length > 0 && score < 2){
+                alert("영문과 숫자를 모두 사용하여 입력해 주세요.");
+                return;
+            }else if(specialflag == false && password.length >0 && password.length < 10) {
+                alert("영문과 숫자만 사용하신 경우 10자리 이상 입력하셔야 합니다.");
+                return;
+            }else if(password.length > 0) {
+                alert("사용 가능한 비밀번호 입니다.");
+                passwdPass = true;
+            }else{
+                alert("사용 가능한 비밀번호로 설정해주세요.");
+                return;
+            }
+        }
+
+        if (passwdPass && BasicPass)  {
+            $('#form01').submit();
+        }
+    }
+
+    function showContents(){
+        $('#policy').toggle();
+        var src = $('#policyBtn').attr("src");
+        if($('#policy').css("display") == "none"){
+            $('#policyBtn1').show();
+            $('#policyBtn2').hide();
+        }else{
+            $('#policyBtn1').hide();
+            $('#policyBtn2').show();
+        }
+    }
+</script>
+
+<!-- start #container -->
+<div id="container">
+	<div class="con_head">
+		<div class="vis_bg">
+			<img src="/static/images/main_renewal/sub/vis_top_online.jpg" alt="" />
+		</div>
+		<div class="max_wid">
+			<h2><th:block th:text="#{header.apply.지원서_작성}"/><span th:text="#{header.apply.온라인_지원}"></span></h2>
+			<p class="path">
+				<a href="javascript:goHome();" class="home">HOME</a><span class="arr">&gt;</span>
+				<a th:href="@{/{lang}/apply/applyList(lang=${#locale.language})}">[[#{header.apply.온라인_지원}]]</a><span class="arr">&gt;</span>
+				<span th:text="#{header.apply.지원서_작성}"></span>
+			</p>
+		</div>
+	</div>
+	<!-- start #contents -->
+	<div id="contents">
+		<div class="cont760">
+
+			<!-- 171031 hyj 개인정보수집동의 수정 -->
+			<style type="text/css">
+                .text-area .info_text {margin-top:-1px;}
+                .text-area .info_text .bR button {padding:3px 10px; color:#fff; font-size:12px; border-width:1px; border-style:solid; border-color:#949494 #575757 #575757 #949494; background-color:#767676;}
+                .text-area .info_text .bR button:after {content:'▼'; margin-left:5px; font-size:10px;}
+                .text-area .info_text .bR button.active:after {content:'▲';}
+                .text-area .info_text .detail_policy {display:none;}
+                .text-area .info_text .detail_policy.active {display:block !important;}
+
+                .wrap_tb {padding:15px; margin:10px 0; border:1px solid #e4e7e9; background: #f1f3f4;}
+                .wrap_tb table {width:100%; margin-bottom:10px; table-layout:fixed;}
+                .wrap_tb table th {padding:10px 5px; color:#7e8386; font-size:13px; border-width:1px 0 1px 1px; border-style:solid; border-color:#d1d5da; background:#e6eaec;}
+                .wrap_tb table th:first-child {border-left:0;}
+                .wrap_tb table td {padding:10px;color:#666;font-size:12px;text-align:center; border-width:0 0 1px 1px; border-style:solid; border-color:#d1d5da; background:#fff;}
+                .wrap_tb table td:first-child {border-left:0;}
+                .wrap_tb .txt {position:relative; padding-left:15px; color:#333;}
+                .wrap_tb .txt:before {content:'※'; position:absolute; left:2px; top:0;}
+			</style>
+			<!-- 텍스트영역 -->
+			<div class="text-area">
+				<h2 th:text="#{apply.개인정보_수집_동의}"></h2>
+				<p class="mgb10" th:text="#{apply.개인정보_수집_동의_title}"></p>
+<!--* 개인정보보호를 위한 이용자 동의사항 (자세한 내용은 &quot;<b class="sred">개인정보처리방침</b>&quot;을 확인해 주세요.)-->
+				<!-- 1 -->
+				<div class="info_text">
+					<div class="w_policy">
+						<div class="bL">
+							<input type="checkbox" name="agree_yn" id="agree_yn" value="Y"/>
+							<label for="agree_yn"><strong th:text="'['+#{apply.필수}+']'"></strong> [[#{apply.동의합니다}]]</label>
+						</div>
+						<div class="bR">
+							<button th:text="#{apply.개인정보_수집_및_이용_동의}"/>
+						</div>
+						<div class="detail_policy">
+							<div class="wrap_tb">
+								<table>
+									<colgroup>
+										<col width="*">
+										<col width="150">
+										<col width="150">
+									</colgroup>
+									<tbody>
+									<tr>
+										<th>수집 및 이용하는 개인정보 항목</th>
+										<th>수집 및 이용 목적</th>
+										<th>보유 및 이용기간</th>
+									</tr>
+									<tr>
+										<td>사진, 성명(한글, 영문), 생년월일, 국적, 거소증번호 유무, 주소, 이메일, 비밀번호, 성별, 휴대폰 번호, 병역사항(병역구분, 복무기관, 병과, 계급), 출신학력(학교명, 소재도시, 소개국가, 전공과목, 기간,학위, 졸업여부), 강의경력(근무기관명, 소재지, 강의과목, 강의대상, 급여, 근무기간, 사직이유), 기타경력(근무기관명, 소재지, 부서, 급여, 근무기간, 사직이유)</td>
+										<td>입사 지원 및 채용 업무</td>
+										<td><strong style="font-size:14px;" class="sred">5년</strong></td>
+									</tr>
+									</tbody>
+								</table>
+								<p class="txt">위 동의 안내에 거부할 권리가 있습니다. <br />그러나 동의 거부 시, 실명 확인이 되지 않음에 따라 입사 지원을 하실 수 없습니다.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- //1 -->
+
+				<!-- 2 -->
+				<div class="info_text">
+					<div class="w_policy">
+						<div class="bL">
+							<input type="checkbox" name="" id="agree_yn2" value="Y"/>
+							<label for="agree_yn2"><strong th:text="'['+#{apply.선택}+']'"></strong> [[#{apply.동의합니다}]]</label>
+						</div>
+						<div class="bR">
+							<button th:text="#{apply.개인정보_수집_및_이용_동의}"/>
+						</div>
+						<div class="detail_policy">
+							<div class="wrap_tb">
+								<table>
+									<colgroup>
+										<col width="*">
+										<col width="150">
+										<col width="150">
+									</colgroup>
+									<tbody>
+									<tr>
+										<th>수집 및 이용하는 개인정보 항목</th>
+										<th>수집 및 이용 목적</th>
+										<th>보유 및 이용기간</th>
+									</tr>
+									<tr>
+										<td>집 연락처, 해외 거주기간, 소지 VISA 종류, VISA 만료일, 최근 입국일, 출신학력 증명서, 자격증, 공인시험, 이력서, 자기소개서, 기타파일, 지원경로</td>
+										<td>입사 지원 및 채용 업무</td>
+										<td><strong style="font-size:14px;" class="sred">5년</strong></td>
+									</tr>
+									</tbody>
+								</table>
+								<p class="txt">위 동의 안내에 거부할 권리가 있습니다. <br />그러나 동의 거부할 경우 일부 서비스 제공이 제한될 수 있습니다.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- //2 -->
+
+				<div class="caution mgt20 mgb20">
+					<h3 th:text="#{apply.지원서_작성_요령_및_주의사항}"/>
+					<ul>
+						<li th:text="#{apply.지원서_작성_요령_및_주의사항_설명1}"></li>
+						<li th:text="#{apply.지원서_작성_요령_및_주의사항_설명2}"></li>
+					</ul>
+				</div>
+			</div>
+			<!-- //텍스트영역 -->
+			<!-- //171031 hyj 개인정보수집동의 수정 -->
+
+			<!-- //텍스트영역 -->
+			<!-- BBS View Start -->
+			<div class="bbsV">
+				<table class="bbsVtop">
+					<colgroup>
+						<col width="130"/>
+						<col width="*"/>
+					</colgroup>
+					<form name="form01" id="form01" method="post" action="/ko/apply/applyCheck">
+						<input type="hidden" name="mode" value="JOIN"/>
+						<input type="hidden" name="bbs_id" value="${param.bbs_id }"/>
+						<input type="hidden" name="site_gubun" value="${param.site_gubun }"/>
+						<tr>
+							<th>
+								이메일
+							</th>
+							<td class="subject" colspan="3">
+								<input type="text" size="30" name="email" id="email" value="" maxlength="50"/>
+								<span class="sred">ex) job@pagoda21.com</span>
+							</td>
+						</tr>
+						<tr>
+							<th th:text="#{apply.비밀번호}">
+							</th>
+							<td class="subject" colspan="3">
+								<input type="password" name="passwd" id="passwd" maxlength="20" class="pwd"/>
+								<span class="sred" th:text="#{apply.비밀번호규칙}"/>
+							</td>
+						</tr>
+						<tr>
+							<th th:text="#{apply.비밀번호확인}">
+							</th>
+							<td class="subject" colspan="3">
+								<input type="password" name="passwd2" id="passwd2" maxlength="20" class="pwd"/>
+							</td>
+						</tr>
+					</form>
+				</table>
+				<span class="sred" th:text="#{apply.합격취소설명}"/>
+				<div class="bbsBtn">
+					<div class="btncenter">
+						<a href="javascript:doJoin()" class="btnBRed"><span>확인</span></a>
+					</div>
+				</div>
+			</div>
+			<!-- BBS View End -->
+		</div>
+	</div>
+	<!-- end #contents -->
+</div>
+<!-- end #container -->
+
+<script type="text/javascript">
+    //개인정보 취급 방침 내용
+    function showContents(){
+        $('#policy').toggle();
+        var src = $('#policyBtn').attr("src");
+        if($('#policy').css("display") == "none"){
+            $('#policyBtn1').show();
+            $('#policyBtn2').hide();
+        }else{
+            $('#policyBtn1').hide();
+            $('#policyBtn2').show();
+        }
+    }
+
+    $(function() {
+        $('.w_policy button').click(function() {
+            if ($(this).hasClass('active')){
+                $(this).parent().siblings().removeClass('active');
+                $(this).removeClass('active');
+            }
+            else {
+                $(this).parent().siblings('.detail_policy').addClass('active');
+                $(this).addClass('active');
+            }
+        });
+    });
+</script>
+
+
+</th:block>
+</html>

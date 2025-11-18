@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}" xmlns:th="http://www.thymeleaf.org">
+<th:block layout:fragment="content">
+
+<style type="text/css">
+.emailauth {
+	width:560px;
+	height:28px;
+	font-size:13px;
+	padding:3px;
+	border:2px solid #999;
+	text-align:center;
+	margin: 10px 0px 10px 0px;
+}
+.emailauthnum {
+	width:670px;
+	height:28px;
+	font-size:13px;
+	padding:3px;
+	border:2px solid #999;
+	text-align:center;
+	margin: 10px 0px 10px 0px;
+}
+</style>
+
+
+	<!-- start #container -->
+	<div id="container">
+		<div class="con_head">
+			<div class="vis_bg">
+				<img src="/static/images/main_renewal/sub/vis_top_about.jpg" alt="" />
+			</div>
+			<div class="max_wid">
+				<h2>회원가입<span>잡파고다에 오신 것을 환영합니다.</span></h2>
+				<p class="path">
+					<a href="javascript:goHome();" class="home">HOME</a><span class="arr">&gt;</span>
+					<span>회원가입</span><span class="arr">&gt;</span>
+					<span>본인인증</span>
+				</p>
+			</div>
+		</div>
+		<!-- start #contents -->
+		<div id="contents">
+			<div class="cont760">
+
+
+				<div class="container">
+
+					<div class="step-indicator">
+						<div class="circle1 on"><span>본인인증</span></div>
+						<div class="circle2 off"><span>약관동의</span></div>
+						<div class="circle3 off"><span>정보입력</span></div>
+						<div class="circle4 off"><span>가입완료</span></div>
+					</div>
+
+					<div class="text-area">
+						<h2>이메일 인증</h2>
+						<p class="mgb10">* 회원가입을 위해 본인인증을 진행해 주세요</p>
+
+						<div class="caution mgt20 mgb20">
+							<div><h3>E-mail을 통해 발송된 번호 확인으로 신원을 확인합니다.</h3></div>
+							<div>
+								<input type="email" id="email" name="encEmail" class="emailauth" value="" placeholder="이메일을 입력해주세요"/>
+								<a href="javascript:doJoin()" class="btnBRed"><span>인증하기</span></a>
+							</div>
+
+							<div><strong class="sred">※ 이메일 형식이 잘못 되었습니다.</strong></div>
+
+							<div>
+								<input type="email" id="emailnum" name="encEmailnum" class="emailauthnum" value="" placeholder="인증번호 6자리를 입력해주세요."/>
+							</div>
+
+							<p class="mgt20 mgb20"><a href="/ko/user/agreeRule" class="btnBRed"><span>다음</span></a></p>
+						</div>
+
+					</div>
+
+				</div>
+
+
+			</div>
+		</div>
+		<!-- end #contents -->
+	</div>
+	<!-- end #container -->
+
+</th:block>
+</html>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pagoda.job.user.mapper.UserMapper">
+
+	<resultMap type="resultMap" id="clobMap">
+    	<result property="content" column="content" jdbcType="CLOB" javaType="java.lang.String"/>
+    	<result property="description" column="description" jdbcType="CLOB" javaType="java.lang.String"/>
+    </resultMap>
+
+    <insert id="insertUser2" parameterType="com.pagoda.job.user.model.UserVo">
+        INSERT INTO NPAGODA_B2B.T_ADMIN
+            (A_ID, NM, ENC_PWD_NEW, ENC_EMAIL, ENC_USER_TEL, ROLE_CD, ENC_BIRTH, CREATE_DT, DEL_YN)
+        VALUES (#{aId},
+                #{nm},
+                #{encPwdNew},
+                SCSDBENC.F_ENC(#{encEmail, jdbcType=VARCHAR}),
+                SCSDBENC.F_ENC(#{encUserTel, jdbcType=VARCHAR}),
+                #{roleCd},
+                #{encBirth},
+                SYSDATE,
+                'N')
+    </insert>
+
+    <insert id="insertUserTrainerKey" parameterType="com.pagoda.job.user.model.UserVo">
+        <selectKey keyProperty="seqKey" resultType="int" order="BEFORE">
+            SELECT SQ_COMM.NEXTVAL FROM DUAL
+        </selectKey>
+        INSERT INTO T_FIELD_TRAINER_TMP
+        ( TRAINER_KEY , TRAINER_NM, EMAIL, USER_TEL, BIRTH_YYYYMMDD, CREATE_DT )
+        VALUES ( #{seqKey}, #{nm}, #{encEmail}, #{encUserTel}, #{encBirth}, SYSDATE )
+    </insert>
+
+    <select id="findTrainerKey" parameterType="String" resultType="java.lang.Long">
+        select  trainer_Key from T_FIELD_TRAINER_TMP
+        where EMAIL = #{aId}
+    </select>
+
+    <select id="findByTrainerKey" parameterType="com.pagoda.job.user.model.UserVo">
+        select  TRAINER_KEY, TRAINER_NM, EMAIL, USER_TEL, BIRTH_YYYYMMDD, CREATE_DT from T_FIELD_TRAINER_TMP
+        WHERE trainer_key = #{trainerKey}
+    </select>
+
+    <select id="findTrainerKeyFromAdmin" parameterType="String" resultType="java.lang.Long">
+        select TRAINER_KEY from T_ADMIN
+        where A_ID = #{aId}
+    </select>
+
+
+    <select id="findByAid" parameterType="com.pagoda.job.user.model.UserVo">
+        select  A_ID, NM, ENC_PWD_NEW, 
+               SCSDBENC.f_dec(ENC_EMAIL) as ENC_EMAIL, 
+               SCSDBENC.f_dec(ENC_USER_TEL) as ENC_USER_TEL, 
+               ROLE_CD, ENC_BIRTH, CREATE_DT, DEL_YN 
+        from T_ADMIN
+        where A_ID = #{aId}
+        and DEL_YN = 'N'
+    </select>
+
+    <select id="findByEncEmail" parameterType="com.pagoda.job.user.model.UserVo">
+        select A_ID from T_ADMIN
+        where NM = #{nm}
+        and   ENC_EMAIL = SCSDBENC.F_ENC(#{encEmail})
+    </select>
+
+    <select id="findByEmail" parameterType="com.pagoda.job.user.model.UserVo">
+        select A_ID from T_ADMIN
+          where ENC_EMAIL = SCSDBENC.F_ENC(#{encEmail})
+    </select>
+
+    <select id="findByEncUserTel" parameterType="com.pagoda.job.user.model.UserVo">
+        select  A_ID from T_ADMIN
+        where NM = #{nm}
+          and  ENC_USER_TEL = SCSDBENC.F_ENC(#{encUserTel})
+    </select>
+
+
+
+    <select id="findPasswordByParam" parameterType="com.pagoda.job.user.model.UserVo">
+        select A_ID, nm, SCSDBENC.f_dec(ENC_USER_TEL) as ENC_USER_TEL, SCSDBENC.f_dec(ENC_EMAIL) as ENC_EMAIL from T_ADMIN
+        where NM = #{nm}
+        and A_ID = #{aId}
+        <choose>
+            <when test="encUserTel != null and encUserTel != ''">
+                AND ENC_USER_TEL = SCSDBENC.F_ENC(#{encUserTel})
+            </when>
+            <when test="encEmail != null and encEmail != ''">
+                AND ENC_EMAIL = SCSDBENC.F_ENC(#{encEmail})
+            </when>
+            <otherwise>
+                AND 1=0
+            </otherwise>
+        </choose>
+    </select>
+
+    <update id="updatePasssword" parameterType="com.pagoda.job.user.model.UserVo">
+        update T_ADMIN
+        set ENC_PWD_NEW = SCSDBENC.F_ENC(#{encPwdNew, jdbcType=VARCHAR})
+        where NM = #{nm}
+        and A_ID = #{aId}
+        <choose>
+            <when test="encUserTel != null and encUserTel != ''">
+                AND ENC_USER_TEL = SCSDBENC.F_ENC(#{encUserTel})
+            </when>
+            <when test="encEmail != null and encEmail != ''">
+                AND ENC_EMAIL = SCSDBENC.F_ENC(#{encEmail})
+            </when>
+            <otherwise>
+                AND 1=0
+            </otherwise>
+        </choose>
+    </update>
+
+    <update id="modifyPasssword" parameterType="com.pagoda.job.user.model.UserVo">
+        update T_ADMIN
+        set ENC_PWD_NEW = SCSDBENC.F_ENC(#{encPwdNew, jdbcType=VARCHAR})
+          WhERE A_ID = #{aId}
+    </update>
+
+    <select id="checkPhone" parameterType="com.pagoda.job.user.model.UserVo">
+        select  *
+            from T_ADMIN
+        where  ENC_USER_TEL = SCSDBENC.F_ENC(#{encUserTel})
+    </select>
+
+
+    <update id="modifyPersonalInfoTemp" parameterType="com.pagoda.job.user.model.UserVo">
+        update T_ADMIN
+        set NM = #{trainerNm},
+            ENC_BIRTH = #{birthYyyyMmDd},
+            ENC_USER_TEL = SCSDBENC.F_ENC(#{userTel, jdbcType=VARCHAR}),
+            ENC_EMAIL = SCSDBENC.F_ENC(#{modifyEmail, jdbcType=VARCHAR})
+        where ENC_EMAIL = SCSDBENC.F_ENC(#{originEmail})
+    </update>
+
+    <update id="modifyPersonalInfoMst" parameterType="com.pagoda.job.user.model.UserVo">
+        update T_FIELD_TRAINER_TMP
+        set TRAINER_NM = #{trainerNm},
+            BIRTH_YYYYMMDD = #{birthYyyyMmDd},
+            USER_TEL = #{userTel},
+            EMAIL = #{modifyEmail}
+        where EMAIL = #{originEmail}
+    </update>
+     <update id="withDrawYnByTrainerKey" parameterType="java.lang.String">
+        update T_ADMIN
+        set DEL_YN ='Y'
+        where A_ID = #{aId}
+    </update>
+</mapper>
+

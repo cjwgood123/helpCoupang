@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}" xmlns:th="http://www.thymeleaf.org">
+<div layout:fragment="content">
+
+    <div style="padding:30px;margin:5px;border:1px solid red;">
+        about  페이지 입니당~
+        <br/>
+        - userVo.user_nm : <span th:text="${userVo.userNm}"></span>, userVo.user_cd : <span th:text="${userVo.userCd}"></span>
+        <br/>
+        - userMap.USER_NM : <span th:text="${userMap.USER_NM}"></span>, userMap.USER_CD : <span th:text="${userMap.USER_CD}"></span>
+        <br/>
+
+        <br/>
+        <div th:object="${userVo}">
+            - userVo.user_cd : <span th:text="*{userCd}"></span>, userVo.user_nm : <span th:text="*{userNm}"></span>
+        </div>
+
+        <br/><br/>
+        userVo 전체내용 : <span th:text="${userVo}"></span>
+
+        <br/><br/>
+        userMap 전체내용 : <span th:text="${userMap}"></span>
+
+        <br/><br/>
+
+    </div>
+
+</div>
+</html>

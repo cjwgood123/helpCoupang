@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko-KO" data-bs-theme="light" dir="ltr" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="naver-site-verification" content="d46a99be22c8839962596f3d75eec8197f8ca305" />
+<meta name="google-site-verification" content="TlbajUpJs6wSUFAJeU926UEt40MZMy0EisBbuS3fPfo" />
+<meta name="description" content="파고다어학원 강사모집, 파고다원 | 파고다인강 | 신입/경력강사 | TOEIC | HSK | 원어민수업 | 기업출강 | 온라인 간편 입사지원" />
+<meta name="author" content="파고다 교육 그룹" />
+<meta name="publisher" content="파고다 교육 그룹" />
+<meta name="keyword" content="학원강사구인,강남파고다,강사모집,원어민강사구인,성인영어학원,테솔자격증,파고다토익,영어강사,중국어강사,중국어취업,일본어강사모집,중국어시험,비즈니스영어회화,대기업강의,사내강사,출강강사,서면파고다, 학원강사, 학원알바, 신촌파고다, 원어민강사구인, 학원강사등록, 종로파고다, 부평파고다, 파고다어학원강남, 성인어학원, 강사채용, 학원강사채용, 원어민강사채용, 학원강사구인구직, 원어민채용, 학원강사모집, 파고다강사,TESOL, 오픽인강, 강남토익학원, 토익스피킹학원, 토익스피킹인강, 오픽강의, 강남아이엘츠학원, 토익강사, 영어학원강사, 강남토익스피킹, 영어강사구인,일본취업, 중국취업, 중국어강사모집, 일본어강사, 일본어알바, 일본어회화학원, 중국어선생님, 진짜중국어, 중국어수업, 중국어강사자격증, 중국어원어민,출강, 강사섭외, 비즈니스회화, 외부강사, 기업강의, 기업영어, 기업출강, 오픽강의, TSC강의, 대학강의, 토익캠프" />
+<title>JOB PAGODA - 파고다 강사모집</title>
+<meta property="og:type" content="article">
+<meta property="og:title" content="JOB PAGODA | 파고다 강사모집">
+<meta property="og:description" content="파고다어학원 강사모집, 파고다원 | 파고다인강 | 신입/경력강사 | TOEIC | HSK | 원어민수업 | 기업출강 | 온라인 간편 입사지원">
+<meta property="og:image" content="https://www.jobpagoda.com/images/jobpagoda_logo.png">
+<meta property="og:url" content="">
+<meta property="og:site_name" content="JOB PAGODA" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Favicons -->
+<!--
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/favicon.png"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon.png"/>
+-->
+<link type="text/css" rel="stylesheet" th:href="@{/static/css/main_re.css?ver={date}(date=${#dates.format(#dates.createNow(), 'yyyyMMddHHmm')})}"/>
+<link type="text/css" rel="stylesheet" href="/static/js/jquery.bxslider.css" />
+<script type="text/javascript" src="/static/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="/static/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="/static/js/jquery.easing.min.js"></script>
+<script src="/static/js/jquery.mousewheel.min.js"></script>
+<script src="/static/js/jquery.bxslider.js"></script>
+<script src="/static/js/main_re.js"></script>
+
+<!--[if lt IE 9]>
+<script src="/static/js/html5Shiv.js"></script>
+<script src="/static/js/css3-mediaqueries.js"></script>
+<![endif]-->
+
+
+</head>
+<body class="main_re">
+  <!-- start #wrap -->
+  <div id="wrap">
+    <input type="hidden" name="ee" class="chkNum" value="">
+    <!-- top-menu fragment -->
+    <th:block th:switch="${#locale.language}">
+      <th:block th:case="ko">
+        <th:block th:replace="~{fragments/header :: headerFragment}"/>
+      </th:block>
+      <th:block th:case="en">
+        <th:block th:replace="~{fragments/header-en :: headerFragment}"/>
+      </th:block>
+      <th:block th:case="*">
+        <th:block th:replace="~{fragments/header-en :: headerFragment}"/>
+      </th:block>
+    </th:block>
+
+    <hr/>
+    <th:block layout:fragment="content"/>
+    <!--<th:block th:replace="fragments/footer :: footerFragment"></th:block>-->
+  </div>
+
+  <!-- popup fragment -->
+  <th:block th:replace="~{fragments/popup :: popupFragment}"/>
+
+  <!-- modal fragment -->
+  <th:block th:replace="~{fragments/modal :: modalFragment}"/>
+
+  <!-- body-script fragment -->
+  <th:block th:replace="~{fragments/script :: scriptFragment}"/>
+
+</body>
+</html>

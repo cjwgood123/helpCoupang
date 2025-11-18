@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/default-layout}" xmlns:th="http://www.thymeleaf.org">
+<th:block layout:fragment="content">
+	<script>
+
+		function checkAgreement() {
+			const checkbox = document.getElementById('agree_yn');
+			if (checkbox.checked) {
+				location.href = "/ko/user/register"; // 체크되어 있으면 URL로 이동
+			} else {
+				alert('약관에 동의해야 다음 단계로 진행할 수 있습니다.');
+			}
+		}
+	</script>
+	<!-- start #container -->
+	<div id="container">
+		<div class="con_head">
+			<div class="vis_bg">
+				<img src="/static/images/main_renewal/sub/vis_top_about.jpg" alt="" />
+			</div>
+			<div class="max_wid">
+				<h2>회원가입<span>잡파고다에 오신 것을 환영합니다.</span></h2>
+				<p class="path">
+					<a href="javascript:goHome();" class="home">HOME</a><span class="arr">&gt;</span>
+					<span>회원가입</span>
+				</p>
+			</div>
+		</div>
+		<!-- start #contents -->
+		<div id="contents">
+			<div class="cont760">
+
+
+				<div class="container">
+
+					<div class="step-indicator">
+<!--				<div class="circle1 off"><span>본인인증</span></div>-->
+						<div class="circle2 on"><span>약관동의</span></div>
+						<div class="circle3 off"><span>정보입력</span></div>
+						<div class="circle4 off"><span>가입완료</span></div>
+					</div>
+
+			<style type="text/css">
+                .text-area .info_text {margin-top:-1px;}
+                .text-area .info_text .bR button {padding:3px 10px; color:#fff; font-size:12px; border-width:1px; border-style:solid; border-color:#949494 #575757 #575757 #949494; background-color:#767676;}
+                .text-area .info_text .bR button:after {content:'▼'; margin-left:5px; font-size:10px;}
+                .text-area .info_text .bR button.active:after {content:'▲';}
+                .text-area .info_text .detail_policy {display:block;}
+                .text-area .info_text .detail_policy.active {display:block !important;}
+
+                .wrap_tb {padding:15px; margin:10px 0; border:1px solid #e4e7e9; background: #f1f3f4;}
+                .wrap_tb table {width:100%; margin-bottom:10px; table-layout:fixed;}
+                .wrap_tb table th {padding:10px 5px; color:#7e8386; font-size:13px; border-width:1px 0 1px 1px; border-style:solid; border-color:#d1d5da; background:#e6eaec;}
+                .wrap_tb table th:first-child {border-left:0;}
+                .wrap_tb table td {padding:10px;color:#666;font-size:12px;text-align:center; border-width:0 0 1px 1px; border-style:solid; border-color:#d1d5da; background:#fff;}
+                .wrap_tb table td:first-child {border-left:0;}
+                .wrap_tb .txt {position:relative; padding-left:15px; color:#333;}
+                .wrap_tb .txt:before {content:'※'; position:absolute; left:2px; top:0;}
+			</style>
+
+					<div class="text-area">
+						<h2>개인정보 수집 동의</h2>
+						<p class="mgb10">* 개인정보보호를 위한 이용자 동의사항 (자세한 내용은 "<b class="sred">개인정보처리방침</b>"을 확인해 주세요.)</p>
+
+						<!-- 1 -->
+						<div class="info_text">
+							<div class="w_policy">
+								<div class="bL">
+									<input type="checkbox" name="agree_yn" id="agree_yn" value="">
+									<label for="agree_yn"><b>[필수]</b> 개인정보 수집 및 이용에 동의합니다.</label>
+								</div>
+								<div class="detail_policy">
+									<div class="wrap_tb">
+										<table>
+											<colgroup>
+												<col width="*">
+												<col width="150">
+												<col width="150">
+											</colgroup>
+											<tbody>
+											<tr>
+												<th>수집 및 이용하는 개인정보 항목</th>
+												<th>수집 및 이용 목적</th>
+												<th>보유 및 이용기간</th>
+											</tr>
+											<tr>
+												<td>사진, 성명(한글, 영문), 생년월일, 국적, 거소증번호 유무, 주소, 이메일, 비밀번호, 성별, 휴대폰 번호, 병역사항(병역구분, 복무기관, 병과, 계급), 출신학력(학교명, 소재도시, 소개국가, 전공과목, 기간,학위, 졸업여부), 강의경력(근무기관명, 소재지, 강의과목, 강의대상, 급여, 근무기간, 사직이유), 기타경력(근무기관명, 소재지, 부서, 급여, 근무기간, 사직이유)</td>
+												<td>입사 지원 및 채용 업무</td>
+												<td><strong style="font-size:14px;" class="sred">5년</strong></td>
+											</tr>
+											</tbody>
+										</table>
+										<p class="txt">위 동의 안내에 거부할 권리가 있습니다. <br>그러나 동의 거부 시, 실명 확인이 되지 않음에 따라 입사 지원을 하실 수 없습니다.</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- //1 -->
+
+						<!-- 2 -->
+						<div class="info_text">
+							<div class="w_policy">
+								<div class="bL">
+									<input type="checkbox" name="" id="agree_yn2" value="Y">
+									<label for="agree_yn2"><b>[선택]</b> 개인정보 수집 및 이용에 동의합니다.</label>
+								</div>
+								<div class="detail_policy">
+									<div class="wrap_tb">
+										<table>
+											<colgroup>
+												<col width="*">
+												<col width="150">
+												<col width="150">
+											</colgroup>
+											<tbody>
+											<tr>
+												<th>수집 및 이용하는 개인정보 항목</th>
+												<th>수집 및 이용 목적</th>
+												<th>보유 및 이용기간</th>
+											</tr>
+											<tr>
+												<td>집 연락처, 해외 거주기간, 소지 VISA 종류, VISA 만료일, 최근 입국일, 출신학력 증명서, 자격증, 공인시험, 이력서, 자기소개서, 기타파일, 지원경로</td>
+												<td>입사 지원 및 채용 업무</td>
+												<td><strong style="font-size:14px;" class="sred">5년</strong></td>
+											</tr>
+											</tbody>
+										</table>
+										<p class="txt">위 동의 안내에 거부할 권리가 있습니다. <br>그러나 동의 거부할 경우 일부 서비스 제공이 제한될 수 있습니다.</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- //2 -->
+
+
+					</div>
+
+
+					<div class="bbsBtn">
+						<div class="btncenter">
+							<a href="#" class="btnBRed" onclick="checkAgreement()"><span>다음</span></a>
+						</div>
+					</div>
+
+				</div>
+
+
+
+			</div>
+		</div>
+	</div>
+</th:block>
+</html>

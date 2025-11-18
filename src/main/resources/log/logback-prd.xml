@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <property name="LOG_PATH" value="logs" />
+
+    <!-- 날짜별 service 로그 -->
+    <appender name="service_rolling" class="ch.qos.logback.core.rolling.RollingFileAppender" append="true">
+        <file>${LOG_PATH}/service.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/service-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 날짜별 error 로그 -->
+    <appender name="error_rolling" class="ch.qos.logback.core.rolling.RollingFileAppender" append="true">
+        <file>${LOG_PATH}/error.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/error-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- AsyncAppender -->
+    <appender name="service_rolling_async" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="service_rolling" />
+    </appender>
+
+    <appender name="error_rolling_async" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="error_rolling" />
+    </appender>
+
+    <!-- JDBC 로그 -->
+    <logger name="jdbc.connection" additivity="false">
+        <level value="error" />
+        <appender-ref ref="service_rolling_async" />
+        <appender-ref ref="error_rolling_async" />
+    </logger>
+
+    <logger name="jdbc.resultset" additivity="false">
+        <level value="off" />
+    </logger>
+
+    <logger name="jdbc.resultsettable" additivity="false">
+        <level value="error" />
+        <appender-ref ref="service_rolling_async" />
+        <appender-ref ref="error_rolling_async" />
+    </logger>
+
+    <logger name="jdbc.audit" additivity="false">
+        <level value="error" />
+        <appender-ref ref="service_rolling_async" />
+        <appender-ref ref="error_rolling_async" />
+    </logger>
+
+    <logger name="jdbc.sqlonly" additivity="false">
+        <level value="info" />
+        <appender-ref ref="service_rolling_async" />
+        <appender-ref ref="error_rolling_async" />
+    </logger>
+
+    <logger name="jdbc.sqltiming" additivity="false">
+        <level value="error" />
+        <appender-ref ref="service_rolling_async" />
+        <appender-ref ref="error_rolling_async" />
+    </logger>
+
+    <!-- 패키지 로그 -->
+    <logger name="com.pagoda" additivity="false">
+        <level value="info" />
+        <appender-ref ref="service_rolling_async" />
+        <appender-ref ref="error_rolling_async" />
+    </logger>
+
+    <!-- Spring MVC 핸들러 -->
+    <logger name="org.springframework.web.servlet.handler" additivity="false">
+        <level value="info" />
+        <appender-ref ref="service_rolling_async" />
+        <appender-ref ref="error_rolling_async" />
+    </logger>
+
+    <!-- 전체 로그 (root) -->
+    <root>
+        <level value="info" />
+        <appender-ref ref="service_rolling_async" />
+        <appender-ref ref="error_rolling_async" />
+    </root>
+
+</configuration>

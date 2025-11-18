@@ -1,0 +1,80 @@
+@charset "utf-8";
+
+body{min-width:480px;}
+div#scroll_mov{min-width:480px; height:auto; overflow:auto; position:relative;}
+img{max-width:100%;}
+#wrap {min-width:480px;}
+#container{position:relative;height:auto !important; width:100%;}
+.max_wid {width:auto;}
+
+
+#container .paginate {display:none;}
+
+#header {min-width:480px; padding-top:10px; /*overflow:hidden*/} /* 160322 syh 수정 */
+#header.bg{background:#fff}/* 160322 syh 추가 */
+#header h1 {padding-left:8px; padding-bottom:8px;}
+#header img {height:16px;}
+#gnb {margin-left:0; padding-top:3px; float:none; position:absolute; right:140px;} /* 160321 syh 수정 */
+#gnb .dep2{position:fixed;top:44px}/* 160322 syh 수정 */
+#gnb > ul {width:auto; overflow:hidden;}
+#gnb > ul > li {width:auto; font-size:14px;height:19px}/* 160322 syh 수정 */
+#gnb > ul > li > a {padding:0 15px 6px;}
+.eng_ver {/*display:none;*/} /* 160321 syh 수정 */
+
+#container .cont {height:100% !important;}
+#container .cont_in {height:auto !important;}
+#container .cont .cont_in {position:relative; box-sizing:border-box;}
+#container .wrapper {width:100% !important; margin:0 !important; padding:0 !important; position:relative !important; left:auto !important; top:auto !important; overflow:hidden;}
+#container .wrapper h2 img {width:60%;}
+#container .bg {position:static;}
+
+#container #cont1 .cont_in {min-width:480px; padding-top: 65px;}
+#container #cont1 .mv_area {margin:0 auto;} /* 160316 syh 수정 */
+#container #cont1 .quick_link {width:auto;}
+#container #cont1 .quick_link {width:480px; margin:18px auto 0;}
+#container #cont1 .quick_link li {font-size:13px;}
+#container #cont1 .quick_link li a {height:40px; padding-top:42px; background-size:auto 42px !important;}
+
+#container #cont2{top:-1px} /* 160316 syh 추가 */
+#container #cont2 .cont_in {width:auto; padding:75px 15px 0;}
+#container #cont2 h2 {margin-bottom:0;}
+#container #cont2 h3 {height:32px; padding-bottom:8px;}
+#container #cont2 h3 img {height:100%;}
+#container #cont2 .con_area {padding-top:20px;}
+#container #cont2 .con_area .tbl_wrap {margin:0;}
+#container #cont2 .btn_area {padding-top:23px;}
+#container #cont2 .btn_area li {width:140px; height:140px; background-size:140px;display:inline-block;float:none}/* 160322 syh 수정 */
+#container #cont2 .btn_area li.btn_apply1 {background-position:0 0;}
+#container #cont2 .btn_area li.btn_apply2 {background-position:0 -141px;}
+#container #cont2 .btn_area li.btn_apply3 {background-position:0 -282px;}
+#container #cont2 .btn_area li[class*=btn_apply] a {width:140px; height:50px; padding-top:90px; background-position:50px 20px; background-size:50px;}
+
+#container #cont3 .cont_in {width:auto; padding:75px 0 0;}
+#container #cont3 h2 {margin-bottom:20px;}
+#container #cont3 .quick_link2 {width:331px; height:267px; margin:0 auto; padding:10px; background-size:351px 267px;}
+#container #cont3 .quick_link2 li {width:48%; height:44%; margin:1%;}
+#container #cont3 .quick_link2 li a {font-size:16px;}
+
+#container #cont4 {padding-bottom:;}
+#container #cont4 .cont_in {width:auto; padding:75px 0 0;}/* 160322 syh 수정 */
+#container #cont4 .wrapper {height:590px;}
+#container #cont4 h2 {margin-bottom:20px;}
+#container #cont4 h2 img{width:44%} /* 160316 syh 수정 */
+#container #cont4 .con_area {width:100%; min-width:480px; margin:0 auto;}
+#container #cont4 .con_area .program {width:380px; margin:0 auto;}
+#container #cont4 .con_area .program > li {width:180px; height:94px; padding-top:130px; margin:3px; background-size:180px 244px !important;} /* 160316 syh 수정 */
+#container #cont4 .con_area .program > li ul {padding-left:20px !important;}
+#container #cont4 .con_area .program > li ul.col2 {width:50%; float:left; box-sizing:border-box;}
+
+
+#container #cont4 .footer {position:relative; background:#fff;}/* 160322 syh 수정 */
+#container #cont4 .footer .menu_area .inner {max-width:auto; min-width:480px; margin:0 auto; position: relative;}
+
+
+.mv_area .bx-controls-direction a {width:20px; height:31px; background-size:20px 62px;}
+.mv_area .bx-controls-direction a.bx-prev {left:-30px; }
+.mv_area .bx-controls-direction a.bx-next {background-position:0 -32px; right:-30px; }
+
+#footer {/*display:none;*/}/* 160322 syh 수정 */
+
+#container #cont4 .con_area .program_en > li{width:48%} /* 160316 syh 추가 */

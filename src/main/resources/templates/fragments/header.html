@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="headerFragment">
+
+<script type="text/javascript">
+	function goHome(){
+	$.cookie('pageNum',0,{ path: "/" });
+	location.href = "/ko/main/home";
+}
+
+function logout() {
+	fetch('/ko/user/logout', {
+		method: 'POST',
+		credentials: 'same-origin',
+		headers: {
+			'X-CSRF-TOKEN': document.getElementById("csrf").value
+		}
+	}).then(response => {
+		if(response.ok) {
+			window.location.href = '/ko/main/home';
+		}else{
+			throw new Error('로그아웃 실패');
+		}
+	}).catch(error => {
+		console.error('로그아웃 중 오류 발생:', error);
+	});
+}
+</script>
+
+<!-- start #header -->
+	<div id="header" class="head_wrap">
+		<div class="max_wid">
+			<h1><a href="javascript:goHome();"><img src="/static/images/main_renewal/h_logo.png" alt="job PAGODA 잡파고다" /></a></h1>
+			<!-- start #gnb -->
+			<div id="gnb" class="gnb_warp clearfix">
+				<ul class="clearfix">
+					<li class="dep1"><a>메뉴</a>
+						<!-- depth2 -->
+						<div class="dep2">
+							<ul>
+								<li><a href="/ko/main/home">홈</a></li>
+							</ul>
+						</div>
+						<!-- //depth2 -->
+					</li>
+				</ul>
+			</div>
+			<!-- end #gnb -->
+
+			<div id="gnbsub" class="eng_ver">
+				<ul class="clearfix">
+					<li class="dep1">
+						<span class="top_rbtn" th:unless="${session.loginUsername != null}">
+							<a href="javascript:openLoginPopup();" class="btnRed"><span>로그인</span></a>
+						</span>
+
+						<span th:if="${session.loginUsername != null}">
+   							<a href="#"><strong th:text="${session.loginUsername + '님'}"></strong></a>
+						</span>
+
+						<div class="dep2" th:if="${session.loginUsername != null}">
+							<ul>
+								<li><a href="javascript:void(0);" onclick="logout()">로그아웃</a></li>
+							</ul>
+						</div>
+					</li>
+					<li>
+						<a href="/ko/main/changeLocal?lang=en">[ English ]</a>
+					</li>
+				</ul>
+			</div>
+
+		</div>
+	</div>
+	<!-- end #header -->
+
+</th:block>
+</html>

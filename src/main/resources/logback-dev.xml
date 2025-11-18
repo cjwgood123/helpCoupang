@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="30 seconds">
+
+    <!-- 서비스 로그 파일 -->
+    <appender name="SERVICE_ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>/APP/jobpagoda/jobpagodalog/jobpagoda-service.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>/APP/jobpagoda/jobpagodalog/jobpagoda-service_%d{yyyyMMdd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>[%d{yyyy-MM-dd HH:mm:ss.SSS}|%-5level|%logger{36}:%line] %msg%n</pattern>
+        </layout>
+    </appender>
+
+    <!-- 에러 로그 파일 -->
+    <appender name="ERROR_ROLLING" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>/APP/jobpagoda/jobpagodalog/jobpagoda-error.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>/APP/jobpagoda/jobpagodalog/jobpagoda-error_%d{yyyyMMdd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>[%d{yyyy-MM-dd HH:mm:ss.SSS}|%-5level|%logger{36}:%line] %msg%n</pattern>
+        </layout>
+    </appender>
+
+    <!-- 비동기 처리 -->
+    <appender name="service_rolling_async" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="SERVICE_ROLLING"/>
+    </appender>
+
+    <appender name="error_rolling_async" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="ERROR_ROLLING"/>
+    </appender>
+
+    <!-- JDBC 로그 -->
+    <logger name="jdbc.connection" level="DEBUG" additivity="false">
+        <appender-ref ref="service_rolling_async"/>
+        <appender-ref ref="error_rolling_async"/>
+    </logger>
+
+    <logger name="jdbc.resultset" level="DEBUG" additivity="false">
+        <appender-ref ref="service_rolling_async"/>
+        <appender-ref ref="error_rolling_async"/>
+    </logger>
+
+    <!-- 전체 로그 루트 -->
+    <root level="INFO">
+        <appender-ref ref="service_rolling_async"/>
+        <appender-ref ref="error_rolling_async"/>
+    </root>
+</configuration>
